@@ -3,20 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>متجر TR | وجهتك الأولى للجوالات والصيانة والبرمجة</title>
+    <title>متجر TR | المتجر الفخم للجوالات والصيانة والبرمجة</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary: #e84362;
             --primary-dark: #c92a48;
-            --primary-light: #fff0f3;
-            --bg-page: #ffffff;
+            --gold: #d4af37;
+            --gold-light: #f9e29c;
+            --dark-navy: #121024;
+            --dark-card: #1c1936;
+            --bg-page: #f4f5f8;
             --bg-card: #ffffff;
-            --border-color: #ededed;
-            --text-dark: #222222;
-            --text-muted: #777777;
+            --border-color: #e8e9ef;
+            --text-dark: #181828;
+            --text-muted: #6c6c80;
             --whatsapp: #25D366;
             --whatsapp-dark: #1ebe57;
+            --shadow-soft: 0 10px 30px rgba(18, 16, 36, 0.06);
+            --shadow-hover: 0 18px 36px rgba(232, 67, 98, 0.12);
         }
 
         * {
@@ -24,6 +29,7 @@
             margin: 0;
             padding: 0;
             font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
@@ -31,27 +37,124 @@
             color: var(--text-dark);
             line-height: 1.5;
             overflow-x: hidden;
+            padding-bottom: 70px; /* مساحة للشريط السفلي في الجوال */
         }
 
-        /* --- الشريط الإعلاني العلوي المتحرك --- */
-        .top-ticker {
-            background-color: var(--primary);
+        /* =========================================================
+           شاشة الهبوط الافتتاحية المتحركة للشعار (Splash Screen)
+           ========================================================= */
+        #splash-screen {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, #25204d 0%, #100e20 75%, #070610 100%);
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.8s ease;
+        }
+
+        #splash-screen.hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .splash-logo-drop {
+            font-size: 4.5rem;
+            font-weight: 900;
+            letter-spacing: 6px;
+            padding: 10px 38px;
+            border-radius: 28px;
+            background: linear-gradient(120deg, #e84362 0%, #ff758f 30%, #f9e29c 55%, #d4af37 75%, #e84362 100%);
+            background-size: 250% auto;
             color: #ffffff;
-            font-size: 0.85rem;
+            border: 2px solid rgba(255, 215, 102, 0.5);
+            box-shadow: 0 20px 60px rgba(232, 67, 98, 0.45), 0 0 40px rgba(212, 175, 55, 0.25);
+            animation: logoDropDown 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards, logoShine 2.5s linear infinite;
+            opacity: 0;
+            transform: translateY(-220px) scale(0.7);
+        }
+
+        @keyframes logoDropDown {
+            0% {
+                opacity: 0;
+                transform: translateY(-240px) scale(0.6) rotate(-6deg);
+            }
+            60% {
+                opacity: 1;
+                transform: translateY(20px) scale(1.06) rotate(2deg);
+            }
+            80% {
+                transform: translateY(-8px) scale(0.98) rotate(-1deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotate(0deg);
+            }
+        }
+
+        .splash-subtitle {
+            color: var(--gold-light);
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-top: 22px;
+            letter-spacing: 1px;
+            opacity: 0;
+            animation: fadeUp 0.8s ease 0.7s forwards;
+        }
+
+        .splash-loader {
+            width: 180px;
+            height: 4px;
+            background: rgba(255,255,255,0.12);
+            border-radius: 10px;
+            margin-top: 22px;
+            overflow: hidden;
+            opacity: 0;
+            animation: fadeUp 0.6s ease 0.9s forwards;
+        }
+
+        .splash-loader-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--gold-light));
+            animation: loadBar 1.4s ease 0.9s forwards;
+        }
+
+        @keyframes loadBar {
+            to { width: 100%; }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes logoShine {
+            to { background-position: 250% center; }
+        }
+
+        /* --- الشريط الإعلاني العلوي --- */
+        .top-ticker {
+            background: linear-gradient(90deg, var(--dark-navy), #261b47, var(--dark-navy));
+            color: var(--gold-light);
+            font-size: 0.82rem;
             font-weight: 700;
             padding: 7px 0;
             overflow: hidden;
             white-space: nowrap;
-            position: relative;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
         }
 
         .ticker-content {
             display: inline-block;
-            animation: marquee 25s linear infinite;
+            animation: marquee 28s linear infinite;
         }
 
         .ticker-content span {
-            margin: 0 25px;
+            margin: 0 28px;
         }
 
         @keyframes marquee {
@@ -59,9 +162,11 @@
             100% { transform: translateX(100%); }
         }
 
-        /* --- الهيدر الرئيسي --- */
+        /* --- الهيدر الرئيسي الزجاجي --- */
         header {
-            background: #ffffff;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border-color);
             padding: 12px 5%;
             position: sticky;
@@ -70,39 +175,15 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
         }
 
         .header-right, .header-left {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
         }
 
-        .icon-btn {
-            background: none;
-            border: none;
-            cursor: pointer;
-            font-size: 1.25rem;
-            color: var(--text-dark);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            position: relative;
-            padding: 6px;
-            border-radius: 8px;
-            transition: background 0.2s;
-        }
-
-        .icon-btn:hover {
-            background: #f5f5f5;
-        }
-
-        .menu-label {
-            font-size: 0.9rem;
-            font-weight: 700;
-        }
-
-        /* --- الشعار الفخم المتحرك لمتجر TR --- */
         .brand-logo {
             display: flex;
             align-items: center;
@@ -112,7 +193,7 @@
         }
 
         .tr-animated-badge {
-            font-size: 1.65rem;
+            font-size: 1.5rem;
             font-weight: 900;
             letter-spacing: 2px;
             padding: 2px 14px;
@@ -121,62 +202,73 @@
             background-size: 200% auto;
             color: #ffffff;
             box-shadow: 0 4px 14px rgba(232, 67, 98, 0.35);
-            animation: logoShine 3s linear infinite, logoPulse 2.8s ease-in-out infinite;
-        }
-
-        @keyframes logoShine {
-            to { background-position: 200% center; }
-        }
-
-        @keyframes logoPulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
+            animation: logoShine 3s linear infinite;
         }
 
         .brand-text-wrap {
             display: flex;
             flex-direction: column;
-            line-height: 1.2;
+            line-height: 1.15;
         }
 
         .brand-name {
             font-size: 1.05rem;
             font-weight: 900;
-            color: var(--text-dark);
+            color: var(--dark-navy);
         }
 
         .brand-sub {
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             font-weight: 700;
             color: var(--primary);
-            letter-spacing: 0.5px;
         }
 
-        /* --- أيقونة السلة مع العداد الأحمر --- */
+        .icon-btn {
+            background: #f5f5f9;
+            border: 1px solid #ececf2;
+            cursor: pointer;
+            font-size: 1.15rem;
+            color: var(--dark-navy);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            position: relative;
+            padding: 8px 11px;
+            border-radius: 12px;
+            transition: all 0.2s;
+        }
+
+        .icon-btn:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
         .cart-badge {
             position: absolute;
-            top: -2px;
-            right: -2px;
+            top: -5px;
+            right: -5px;
             background: var(--primary);
             color: #fff;
             font-size: 0.7rem;
             font-weight: 800;
-            width: 18px;
-            height: 18px;
+            width: 20px;
+            height: 20px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
+            border: 2px solid #fff;
         }
 
         .sell-pill-btn {
-            background: var(--primary-light);
-            color: var(--primary);
-            border: 1px solid var(--primary);
-            padding: 6px 12px;
-            border-radius: 20px;
+            background: var(--dark-navy);
+            color: var(--gold-light);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            padding: 8px 14px;
+            border-radius: 12px;
             font-size: 0.8rem;
-            font-weight: 700;
+            font-weight: 800;
             cursor: pointer;
             transition: 0.2s;
         }
@@ -184,12 +276,57 @@
         .sell-pill-btn:hover {
             background: var(--primary);
             color: #fff;
+            border-color: var(--primary);
+        }
+
+        /* --- شريط التنقل بين الصفحات (أعلى الموقع للكمبيوتر والتابلت) --- */
+        .pages-navbar {
+            background: #ffffff;
+            border-bottom: 1px solid var(--border-color);
+            padding: 10px 5%;
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            position: sticky;
+            top: 66px;
+            z-index: 950;
+        }
+
+        .pages-navbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-page-btn {
+            background: #f5f5f9;
+            color: var(--text-dark);
+            border: 1px solid transparent;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.25s;
+        }
+
+        .nav-page-btn:hover {
+            background: #ececf4;
+        }
+
+        .nav-page-btn.active {
+            background: linear-gradient(135deg, var(--primary), #ff5c7a);
+            color: #fff;
+            box-shadow: 0 6px 16px rgba(232, 67, 98, 0.28);
         }
 
         /* --- شريط البحث --- */
         .search-bar-wrap {
-            padding: 10px 5%;
-            background: #fafafa;
+            padding: 12px 5%;
+            background: #fff;
             border-bottom: 1px solid var(--border-color);
             display: none;
         }
@@ -200,281 +337,237 @@
 
         .search-input {
             width: 100%;
-            padding: 10px 16px;
-            border: 1px solid #ddd;
-            border-radius: 25px;
-            font-size: 0.9rem;
+            padding: 12px 18px;
+            border: 2px solid #ececf2;
+            border-radius: 14px;
+            font-size: 0.92rem;
             outline: none;
+            transition: 0.2s;
         }
 
         .search-input:focus {
             border-color: var(--primary);
         }
 
-        /* --- البانر الرئيسي --- */
-        .hero-section {
-            padding: 18px 5%;
+        /* --- إدارة الصفحات المستقلة --- */
+        .page-view {
+            display: none;
+            animation: pageFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            padding: 20px 5% 40px;
+            min-height: 60vh;
         }
 
-        .hero-banner {
-            background: linear-gradient(135deg, #1b1742 0%, #2c246b 55%, #161236 100%);
-            border-radius: 18px;
-            padding: 32px 6%;
+        .page-view.active {
+            display: block;
+        }
+
+        @keyframes pageFadeIn {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- البانر الخاص بكل صفحة --- */
+        .page-hero-banner {
+            background: linear-gradient(135deg, #16132e 0%, #2a2159 55%, #120f24 100%);
+            border-radius: 22px;
+            padding: 36px 5%;
             color: #fff;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 20px;
+            margin-bottom: 26px;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 10px 25px rgba(27, 23, 66, 0.15);
+            box-shadow: 0 14px 35px rgba(18, 16, 36, 0.16);
         }
 
-        .hero-banner::before {
+        .page-hero-banner.apple { background: linear-gradient(135deg, #141416 0%, #2d2d34 60%, #101012 100%); }
+        .page-hero-banner.samsung { background: linear-gradient(135deg, #0b1b3a 0%, #143673 60%, #081226 100%); }
+        .page-hero-banner.honor { background: linear-gradient(135deg, #2b1025 0%, #5c1944 60%, #1f0a1b 100%); }
+        .page-hero-banner.repair { background: linear-gradient(135deg, #0c2b27 0%, #165950 60%, #071c19 100%); }
+
+        .page-hero-banner::after {
             content: '';
             position: absolute;
-            width: 260px;
-            height: 260px;
+            width: 280px;
+            height: 280px;
             border-radius: 50%;
-            border: 18px solid rgba(255, 255, 255, 0.05);
-            left: -40px;
-            bottom: -60px;
+            border: 22px solid rgba(255, 255, 255, 0.04);
+            left: -60px;
+            bottom: -90px;
         }
 
         .hero-text h1 {
-            font-size: 2rem;
+            font-size: 1.95rem;
             font-weight: 900;
             margin-bottom: 8px;
-            color: #ffffff;
         }
 
         .hero-text h1 span {
-            color: #ffd166;
+            color: var(--gold-light);
         }
 
         .hero-text p {
-            color: #d8d4f2;
+            color: #d6d4e6;
             font-size: 0.95rem;
+            max-width: 560px;
             margin-bottom: 18px;
         }
 
-        .hero-btns {
+        .hero-cta-group {
             display: flex;
             gap: 10px;
             flex-wrap: wrap;
         }
 
-        .hero-cta {
+        .hero-btn {
             background: var(--primary);
             color: #fff;
             border: none;
             padding: 10px 24px;
-            border-radius: 8px;
+            border-radius: 12px;
             font-weight: 800;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             cursor: pointer;
             transition: 0.2s;
         }
 
-        .hero-cta:hover {
+        .hero-btn:hover {
+            transform: translateY(-2px);
             background: var(--primary-dark);
         }
 
-        .hero-cta.repair-btn {
-            background: #2ec4b6;
-            color: #0b2523;
+        .hero-btn.gold {
+            background: var(--gold);
+            color: var(--dark-navy);
         }
 
-        .hero-offer-box {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(6px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 16px 24px;
-            border-radius: 14px;
+        .hero-badge-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 102, 0.35);
+            padding: 18px 26px;
+            border-radius: 18px;
             text-align: center;
+            min-width: 200px;
         }
 
-        .hero-offer-box .tag {
-            background: #2ec4b6;
-            color: #fff;
-            font-size: 0.75rem;
-            font-weight: 800;
-            padding: 2px 10px;
-            border-radius: 12px;
-        }
-
-        .hero-offer-box .big-num {
-            font-size: 1.6rem;
+        .hero-badge-card .big-num {
+            font-size: 1.5rem;
             font-weight: 900;
-            color: #ffd166;
+            color: var(--gold-light);
             margin-top: 4px;
         }
 
-        /* --- تسوق حسب الفئات --- */
-        .categories-section {
-            padding: 15px 5% 25px;
-        }
-
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 16px;
-        }
-
-        .section-title {
-            font-size: 1.25rem;
-            font-weight: 800;
-            color: var(--text-dark);
-        }
-
-        .nav-controls {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .view-all-link {
-            color: var(--primary);
-            font-size: 0.85rem;
-            font-weight: 700;
-            cursor: pointer;
-            text-decoration: none;
-        }
-
-        .circle-arrow {
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            background: var(--primary);
-            color: #fff;
-            border: none;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.85rem;
-            cursor: pointer;
-        }
-
-        .circle-arrow.light {
-            background: #f8b4c0;
-        }
-
-        .categories-circles {
-            display: flex;
+        /* --- بطاقات الأقسام الرئيسية في صفحة (الرئيسية) --- */
+        .sections-portal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
             gap: 16px;
-            overflow-x: auto;
-            padding-bottom: 8px;
-            scrollbar-width: none;
+            margin-bottom: 35px;
         }
 
-        .categories-circles::-webkit-scrollbar {
-            display: none;
-        }
-
-        .cat-circle-item {
+        .portal-card {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-soft);
             display: flex;
             flex-direction: column;
             align-items: center;
-            min-width: 96px;
-            cursor: pointer;
-            text-align: center;
         }
 
-        .cat-circle-img {
-            width: 78px;
-            height: 78px;
-            border-radius: 50%;
-            background: #f5f5f7;
-            border: 2px solid transparent;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-            margin-bottom: 8px;
-            transition: 0.25s;
-        }
-
-        .cat-circle-item.active .cat-circle-img,
-        .cat-circle-item:hover .cat-circle-img {
+        .portal-card:hover {
+            transform: translateY(-6px);
             border-color: var(--primary);
-            background: var(--primary-light);
-            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
         }
 
-        .cat-circle-item span {
-            font-size: 0.82rem;
+        .portal-card img {
+            width: 82px;
+            height: 82px;
+            object-fit: contain;
+            margin-bottom: 12px;
+            transition: transform 0.3s;
+        }
+
+        .portal-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .portal-card h3 {
+            font-size: 1.05rem;
+            font-weight: 900;
+            color: var(--dark-navy);
+            margin-bottom: 4px;
+        }
+
+        .portal-card span {
+            font-size: 0.78rem;
             font-weight: 700;
-            color: var(--text-dark);
-        }
-
-        .cat-circle-item.active span {
             color: var(--primary);
+            background: #fff0f3;
+            padding: 3px 10px;
+            border-radius: 12px;
         }
 
-        /* --- التبويبات الفرعية --- */
-        .sub-tabs {
+        /* --- عنوان القسم الداخلي وزر الرجوع --- */
+        .section-head-bar {
             display: flex;
-            justify-content: center;
-            gap: 12px;
+            justify-content: space-between;
+            align-items: center;
             margin-bottom: 20px;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 10px;
             flex-wrap: wrap;
+            gap: 10px;
         }
 
-        .sub-tab-btn {
-            background: none;
-            border: none;
-            font-size: 0.88rem;
-            font-weight: 700;
-            color: var(--text-muted);
+        .section-title {
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: var(--dark-navy);
+        }
+
+        .back-home-btn {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            color: var(--dark-navy);
+            padding: 7px 14px;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: 800;
             cursor: pointer;
-            padding: 5px 10px;
-            position: relative;
         }
 
-        .sub-tab-btn.active {
-            color: var(--primary);
-        }
-
-        .sub-tab-btn.active::after {
-            content: '';
-            position: absolute;
-            bottom: -11px;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: var(--primary);
-        }
-
-        /* --- شبكة المنتجات --- */
-        .products-section {
-            padding: 10px 5% 45px;
-        }
-
+        /* --- شبكة المنتجات الفخمة --- */
         .products-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-            gap: 16px;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 18px;
         }
 
         .product-card {
             background: var(--bg-card);
             border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 12px;
+            border-radius: 18px;
+            padding: 14px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             position: relative;
-            transition: box-shadow 0.25s, transform 0.25s;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.3s ease;
         }
 
         .product-card:hover {
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
-            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-5px);
+            border-color: rgba(232, 67, 98, 0.3);
         }
 
         .card-top-bar {
@@ -485,22 +578,22 @@
         }
 
         .promo-badge {
-            background: var(--primary);
+            background: linear-gradient(135deg, var(--primary), #ff6b85);
             color: #ffffff;
             font-size: 0.7rem;
             font-weight: 800;
-            padding: 2px 8px;
-            border-radius: 4px;
+            padding: 3px 10px;
+            border-radius: 8px;
         }
 
         .promo-badge.repair {
-            background: #1b1742;
-            color: #ffd166;
+            background: var(--dark-navy);
+            color: var(--gold-light);
         }
 
         .wishlist-btn {
-            width: 28px;
-            height: 28px;
+            width: 30px;
+            height: 30px;
             border-radius: 50%;
             border: 1px solid #eee;
             background: #fff;
@@ -509,79 +602,49 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             transition: 0.2s;
         }
 
         .wishlist-btn.liked {
             color: var(--primary);
             border-color: var(--primary);
+            background: #fff0f3;
         }
 
         .product-visual {
-            height: 120px;
+            height: 175px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 3.8rem;
-            margin: 4px 0 10px;
-            background: #fcfcfc;
-            border-radius: 8px;
+            margin: 6px 0 12px;
+            background: #f8f9fc;
+            border-radius: 14px;
+            padding: 12px;
+            overflow: hidden;
         }
 
-        .card-actions-group {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            margin-bottom: 10px;
+        .product-visual img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 10px;
+            transition: transform 0.35s ease;
         }
 
-        .add-to-cart-bar {
-            width: 100%;
-            background: var(--primary);
-            color: #ffffff;
-            border: none;
-            border-radius: 6px;
-            padding: 7px 10px;
-            font-size: 0.82rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            transition: background 0.2s;
+        .product-card:hover .product-visual img {
+            transform: scale(1.07);
         }
 
-        .add-to-cart-bar:hover {
-            background: var(--primary-dark);
-        }
-
-        .direct-wa-bar {
-            width: 100%;
-            background: var(--whatsapp);
-            color: #ffffff;
-            border: none;
-            border-radius: 6px;
-            padding: 7px 10px;
-            font-size: 0.82rem;
-            font-weight: 800;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            transition: background 0.2s;
-        }
-
-        .direct-wa-bar:hover {
-            background: var(--whatsapp-dark);
+        .fallback-icon {
+            font-size: 3.5rem;
+            display: none;
         }
 
         .product-name {
-            font-size: 0.88rem;
+            font-size: 0.92rem;
             font-weight: 800;
-            color: var(--text-dark);
+            color: var(--dark-navy);
             margin-bottom: 4px;
             display: -webkit-box;
             -webkit-line-clamp: 2;
@@ -590,23 +653,23 @@
         }
 
         .product-sub-desc {
-            font-size: 0.75rem;
+            font-size: 0.76rem;
             color: var(--text-muted);
-            margin-bottom: 8px;
+            margin-bottom: 12px;
         }
 
         .card-bottom-row {
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
-            margin-top: auto;
-            padding-top: 6px;
-            border-top: 1px dashed #f0f0f0;
+            margin-bottom: 12px;
+            padding-top: 8px;
+            border-top: 1px dashed #ececf2;
         }
 
         .rating-box {
-            font-size: 0.75rem;
-            font-weight: 700;
+            font-size: 0.78rem;
+            font-weight: 800;
             color: #f59e0b;
         }
 
@@ -615,7 +678,7 @@
         }
 
         .current-price {
-            font-size: 0.98rem;
+            font-size: 1.05rem;
             font-weight: 900;
             color: var(--primary);
             display: block;
@@ -628,69 +691,122 @@
             display: block;
         }
 
+        .card-actions-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        .direct-wa-bar {
+            flex: 1.4;
+            background: var(--whatsapp);
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            padding: 9px 10px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: background 0.2s;
+        }
+
+        .direct-wa-bar:hover {
+            background: var(--whatsapp-dark);
+        }
+
+        .add-to-cart-bar {
+            flex: 1;
+            background: var(--dark-navy);
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            padding: 9px 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            transition: background 0.2s;
+        }
+
+        .add-to-cart-bar:hover {
+            background: var(--primary);
+        }
+
+        /* --- الشريط السفلي للتنقل في الجوال (Mobile App Bar) --- */
+        .mobile-bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 4px;
+            z-index: 1200;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .m-nav-item {
+            background: none;
+            border: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            cursor: pointer;
+            gap: 2px;
+        }
+
+        .m-nav-item span.ico {
+            font-size: 1.25rem;
+        }
+
+        .m-nav-item.active {
+            color: var(--primary);
+        }
+
         /* --- تذييل الصفحة --- */
         footer {
-            background-color: #fcebed;
-            color: var(--text-dark);
-            padding: 35px 5% 25px;
+            background: var(--dark-navy);
+            color: #fff;
+            padding: 40px 5% 30px;
             text-align: center;
-            border-top: 1px solid #f7d6dc;
-            margin-top: 30px;
+            margin-top: 20px;
+            border-top: 3px solid var(--gold);
         }
 
         .footer-info-cards {
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 16px;
-            margin-bottom: 24px;
+            gap: 14px;
+            margin: 22px 0;
         }
 
         .f-card {
-            background: #ffffff;
-            border: 1px solid #f3cfd6;
-            border-radius: 12px;
-            padding: 12px 22px;
-            min-width: 230px;
-            box-shadow: 0 2px 8px rgba(232, 67, 98, 0.05);
+            background: var(--dark-card);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 14px;
+            padding: 14px 22px;
+            min-width: 220px;
         }
 
         .f-card small {
             display: block;
-            color: var(--primary);
-            font-weight: 800;
-            font-size: 0.8rem;
-            margin-bottom: 2px;
-        }
-
-        .f-card strong {
-            font-size: 0.95rem;
-            color: var(--text-dark);
-        }
-
-        .contact-icons-row {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            margin: 18px 0;
-        }
-
-        .social-square {
-            width: 42px;
-            height: 42px;
-            border-radius: 8px;
-            background: var(--primary);
-            color: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            font-size: 1.2rem;
-            transition: transform 0.2s;
-        }
-
-        .social-square:hover {
-            transform: scale(1.08);
+            color: var(--gold-light);
+            font-weight: 700;
+            font-size: 0.78rem;
+            margin-bottom: 3px;
         }
 
         .payment-badges {
@@ -698,20 +814,19 @@
             justify-content: center;
             flex-wrap: wrap;
             gap: 8px;
-            margin-top: 18px;
+            margin-top: 20px;
         }
 
         .pay-pill {
             background: #ffffff;
-            border: 1px solid #e5e5e5;
             padding: 5px 12px;
             border-radius: 6px;
             font-size: 0.78rem;
             font-weight: 800;
-            color: #333;
+            color: #222;
         }
 
-        /* --- سلة المشتريات الجانبية --- */
+        /* --- سلة المشتريات --- */
         .cart-sidebar {
             position: fixed;
             top: 0;
@@ -720,7 +835,7 @@
             max-width: 100%;
             height: 100vh;
             background: #ffffff;
-            box-shadow: 5px 0 25px rgba(0, 0, 0, 0.15);
+            box-shadow: 5px 0 30px rgba(0, 0, 0, 0.2);
             z-index: 2500;
             transition: left 0.3s ease;
             display: flex;
@@ -728,9 +843,7 @@
             padding: 20px;
         }
 
-        .cart-sidebar.open {
-            left: 0;
-        }
+        .cart-sidebar.open { left: 0; }
 
         .cart-header {
             display: flex;
@@ -741,53 +854,44 @@
             margin-bottom: 12px;
         }
 
-        .cart-items {
-            flex: 1;
-            overflow-y: auto;
-        }
+        .cart-items { flex: 1; overflow-y: auto; }
 
         .cart-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: #fafafa;
+            gap: 10px;
+            background: #f8f9fc;
             border: 1px solid #eee;
             padding: 10px;
-            border-radius: 8px;
+            border-radius: 10px;
             margin-bottom: 8px;
         }
 
-        .cart-item h4 {
-            font-size: 0.88rem;
-        }
-
-        .cart-item span {
-            color: var(--primary);
-            font-weight: 800;
-            font-size: 0.85rem;
+        .cart-item img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            border-radius: 8px;
+            background: #fff;
         }
 
         .remove-btn {
             background: #ffecee;
             color: var(--primary);
             border: none;
-            padding: 4px 8px;
+            padding: 5px 9px;
             border-radius: 6px;
             cursor: pointer;
             font-weight: 700;
             font-size: 0.75rem;
         }
 
-        .cart-footer {
-            border-top: 1px solid #eee;
-            padding-top: 12px;
-        }
-
         .cart-footer input {
             width: 100%;
-            padding: 9px 12px;
+            padding: 10px 12px;
             border: 1px solid #ddd;
-            border-radius: 8px;
+            border-radius: 10px;
             margin-bottom: 8px;
             font-size: 0.85rem;
         }
@@ -798,42 +902,38 @@
             color: #fff;
             border: none;
             padding: 12px;
-            border-radius: 8px;
+            border-radius: 10px;
             font-size: 0.95rem;
             font-weight: 800;
             cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
         }
 
         /* --- زر واتساب العائم --- */
         .floating-wa {
             position: fixed;
-            bottom: 20px;
-            left: 20px;
-            width: 54px;
-            height: 54px;
+            bottom: 78px;
+            left: 18px;
+            width: 52px;
+            height: 52px;
             border-radius: 50%;
             background: var(--whatsapp);
             color: #fff;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.6rem;
-            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.45);
+            font-size: 1.55rem;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
             cursor: pointer;
             z-index: 1500;
             border: none;
         }
 
-        /* --- نافذة بيع جهازك أو طلب صيانة --- */
+        /* --- نافذة الصيانة / البيع --- */
         .modal {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.6);
+            background: rgba(0, 0, 0, 0.65);
             z-index: 3000;
             justify-content: center;
             align-items: center;
@@ -842,181 +942,286 @@
 
         .modal-box {
             background: #fff;
-            border-radius: 14px;
+            border-radius: 18px;
             padding: 24px;
             width: 100%;
             max-width: 420px;
         }
 
-        .modal-box input, .modal-box select, .modal-box textarea {
+        .modal-box input, .modal-box select {
             width: 100%;
             padding: 10px;
             border: 1px solid #ddd;
-            border-radius: 8px;
+            border-radius: 10px;
             margin: 6px 0 12px;
         }
 
         .toast {
             position: fixed;
-            bottom: 25px;
-            right: 25px;
-            background: #222;
-            color: #fff;
+            bottom: 85px;
+            right: 20px;
+            background: var(--dark-navy);
+            color: var(--gold-light);
             padding: 10px 20px;
-            border-radius: 8px;
+            border-radius: 10px;
             font-size: 0.85rem;
-            font-weight: 700;
+            font-weight: 800;
             display: none;
             z-index: 4000;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+        }
+
+        @media (min-width: 900px) {
+            body { padding-bottom: 0; }
+            .mobile-bottom-nav { display: none; }
+            .floating-wa { bottom: 24px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- الشريط العلوي المتحرك -->
+    <!-- =========================================================
+         شاشة هبوط الشعار المتحركة عند فتح الصفحة
+         ========================================================= -->
+    <div id="splash-screen">
+        <div class="splash-logo-drop">TR</div>
+        <div class="splash-subtitle">متجر TR للاتصالات والصيانة • الفخامة والثقة</div>
+        <div class="splash-loader">
+            <div class="splash-loader-bar"></div>
+        </div>
+    </div>
+
+    <!-- الشريط الإعلاني العلوي -->
     <div class="top-ticker">
         <div class="ticker-content">
-            <span>🔥 عروض متجر TR الكبرى في الرياض • واتساب: 0532548554</span>
-            <span>📱 جميع إصدارات الآيفون (11 إلى 18 برو ماكس) • آيباد • ساعات أبل</span>
-            <span>🛠️ قسم خاص للصيانة الفورية والبرمجة وفك الشفرات والحسابات</span>
-            <span>🚚 شحن سريع لجميع مناطق المملكة • تأكيد فوري عبر واتساب</span>
+            <span>🔥 مرحباً بكم في متجر TR • أحدث أجهزة 2026 بأسعار منافسة</span>
+            <span>📱 قسم الآيفون • قسم الآيباد • قسم الساعات • قسم السامسونج • قسم الهونر والهواوي</span>
+            <span>🛠️ مركز متخصص للصيانة الفورية والبرمجة وفك الشفرات</span>
+            <span>💬 للطلب والاستفسار المباشر عبر واتساب: 0532548554</span>
         </div>
     </div>
 
     <!-- الهيدر الرئيسي -->
     <header>
         <div class="header-right">
-            <button class="icon-btn" onclick="toggleSearch()" title="القائمة والبحث">
-                <span>☰</span>
-                <span class="menu-label">القائمة</span>
-            </button>
-            <button class="icon-btn" onclick="toggleSearch()" title="بحث">
-                🔍
-            </button>
-        </div>
-
-        <!-- الشعار الفخم المتحرك -->
-        <div class="brand-logo" onclick="selectCategory('all')">
-            <div class="tr-animated-badge">TR</div>
-            <div class="brand-text-wrap">
-                <span class="brand-name">متجر TR</span>
-                <span class="brand-sub">TR TELECOM • الرياض</span>
+            <div class="brand-logo" onclick="openPage('home')">
+                <div class="tr-animated-badge">TR</div>
+                <div class="brand-text-wrap">
+                    <span class="brand-name">متجر TR</span>
+                    <span class="brand-sub">TR TELECOM • الرياض</span>
+                </div>
             </div>
         </div>
 
         <div class="header-left">
-            <button class="sell-pill-btn" onclick="openSellModal()">+ بيع / صيانة</button>
-            <button class="icon-btn" onclick="toggleCart()" title="سلة المشتريات">
+            <button class="icon-btn" onclick="toggleSearch()" title="بحث">🔍</button>
+            <button class="sell-pill-btn" onclick="openSellModal()">+ صيانة / بيع</button>
+            <button class="icon-btn" onclick="toggleCart()" title="السلة">
                 🛍️
                 <span class="cart-badge" id="cartCount">0</span>
             </button>
         </div>
     </header>
 
-    <!-- شريط البحث القابل للفتح -->
+    <!-- شريط التنقل بين الصفحات المستقلة -->
+    <nav class="pages-navbar" id="pagesNavbar">
+        <button class="nav-page-btn active" data-page="home" onclick="openPage('home')">🏠 الرئيسية</button>
+        <button class="nav-page-btn" data-page="iphone" onclick="openPage('iphone')">📱 قسم الآيفون</button>
+        <button class="nav-page-btn" data-page="watch" onclick="openPage('watch')">⌚ قسم الساعات</button>
+        <button class="nav-page-btn" data-page="ipad" onclick="openPage('ipad')">📟 قسم الآيباد</button>
+        <button class="nav-page-btn" data-page="samsung" onclick="openPage('samsung')">📲 قسم السامسونج</button>
+        <button class="nav-page-btn" data-page="honor_huawei" onclick="openPage('honor_huawei')">📸 الهونر والهواوي</button>
+        <button class="nav-page-btn" data-page="repair" onclick="openPage('repair')">🛠️ الصيانة والبرمجة</button>
+        <button class="nav-page-btn" data-page="accessories" onclick="openPage('accessories')">🎧 الإكسسوارات</button>
+    </nav>
+
+    <!-- شريط البحث -->
     <div class="search-bar-wrap" id="searchBar">
-        <input type="text" class="search-input" id="searchInput" placeholder="ابحث عن آيفون 18، آيباد، ساعة أبل، سامسونج S26، هونر، هواوي، أو صيانة وبرمجة..." onkeyup="searchProducts()">
+        <input type="text" class="search-input" id="searchInput" placeholder="ابحث عن أي موديل أو خدمة (مثال: ايفون 18، ايباد M5، سامسونج S26، فك شفرة)..." onkeyup="globalSearch()">
     </div>
 
-    <!-- البانر الترويجي العلوي -->
-    <section class="hero-section">
-        <div class="hero-banner">
+    <!-- =========================================================
+         صفحة 1: الرئيسية (Home Page)
+         ========================================================= -->
+    <main id="page-home" class="page-view active">
+        <div class="page-hero-banner">
             <div class="hero-text">
-                <h1>عروض متجر <span>TR</span> الحصرية</h1>
-                <p>أحدث أجهزة الآيفون، الآيباد، الساعات الذكية، سامسونج، هونر، هواوي + مركز صيانة وبرمجة متكامل</p>
-                <div class="hero-btns">
-                    <button class="hero-cta" onclick="document.getElementById('productsGrid').scrollIntoView({behavior:'smooth'})">تسوق الأجهزة</button>
-                    <button class="hero-cta repair-btn" onclick="selectCategory('repair'); document.getElementById('productsGrid').scrollIntoView({behavior:'smooth'})">🛠️ الصيانة والبرمجة</button>
+                <h1>فخامة التقنية في <span>متجر TR</span></h1>
+                <p>تصفح كل قسم في صفحته المستقلة: أحدث أجهزة الآيفون، الآيباد، ساعات أبل، سامسونج، هونر، هواوي، ومركز الصيانة والبرمجة المتكامل.</p>
+                <div class="hero-cta-group">
+                    <button class="hero-btn" onclick="openPage('iphone')">تصفح الآيفون</button>
+                    <button class="hero-btn gold" onclick="openPage('repair')">🛠️ الصيانة والبرمجة</button>
                 </div>
             </div>
-            <div class="hero-offer-box">
-                <span class="tag">طلب مباشر واتساب</span>
-                <div class="big-num">0532548554</div>
-                <div style="font-size: 0.8rem; color: #ddd;">الأسعار بالريال السعودي (ر.س)</div>
+            <div class="hero-badge-card">
+                <span style="font-size:0.8rem; color:#ccc;">طلب مباشر واتساب</span>
+                <div class="big-num" dir="ltr">0532548554</div>
+                <span style="font-size:0.75rem; color:var(--gold-light);">شحن سريع لجميع مناطق المملكة</span>
             </div>
         </div>
+
+        <div class="section-head-bar">
+            <h2 class="section-title">أقسام المتجر (اختر القسم للدخول)</h2>
+        </div>
+
+        <div class="sections-portal-grid">
+            <div class="portal-card" onclick="openPage('iphone')">
+                <img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=200&q=80" alt="آيفون">
+                <h3>قسم الآيفون</h3>
+                <span>من 11 إلى 18 Pro Max</span>
+            </div>
+            <div class="portal-card" onclick="openPage('watch')">
+                <img src="https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?auto=format&fit=crop&w=200&q=80" alt="ساعات أبل">
+                <h3>قسم ساعات أبل</h3>
+                <span>Ultra 3 • Series 12 • SE</span>
+            </div>
+            <div class="portal-card" onclick="openPage('ipad')">
+                <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=200&q=80" alt="آيباد">
+                <h3>قسم الآيبادات</h3>
+                <span>Pro M5 • Air M4 • Mini</span>
+            </div>
+            <div class="portal-card" onclick="openPage('samsung')">
+                <img src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=200&q=80" alt="سامسونج">
+                <h3>قسم السامسونج</h3>
+                <span>S26 Ultra • Fold 8 • A57</span>
+            </div>
+            <div class="portal-card" onclick="openPage('honor_huawei')">
+                <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=200&q=80" alt="هونر وهواوي">
+                <h3>الهونر والهواوي</h3>
+                <span>Magic V6 • Mate XT • Pura</span>
+            </div>
+            <div class="portal-card" onclick="openPage('repair')">
+                <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=200&q=80" alt="صيانة وبرمجة">
+                <h3>الصيانة والبرمجة</h3>
+                <span>هاردوير • سوفتوير • فك شفرات</span>
+            </div>
+        </div>
+
+        <div class="section-head-bar">
+            <h2 class="section-title">أبرز العروض المختارة اليوم</h2>
+        </div>
+        <div class="products-grid" id="grid-featured"></div>
+    </main>
+
+    <!-- =========================================================
+         صفحة 2: قسم الآيفون المستقل
+         ========================================================= -->
+    <section id="page-iphone" class="page-view">
+        <div class="page-hero-banner apple">
+            <div class="hero-text">
+                <h1>قسم <span>أجهزة الآيفون</span></h1>
+                <p>جميع إصدارات أبل آيفون بالترتيب من iPhone 11 حتى أحدث إصدار iPhone 18 Pro Max بأفضل أسعار السوق.</p>
+            </div>
+            <button class="back-home-btn" onclick="openPage('home')">← الرجوع للرئيسية</button>
+        </div>
+        <div class="products-grid" id="grid-iphone"></div>
     </section>
 
-    <!-- تسوق حسب الفئات -->
-    <section class="categories-section">
-        <div class="section-header">
-            <h2 class="section-title">تسوق حسب الفئات والأقسام</h2>
-            <div class="nav-controls">
-                <button class="circle-arrow" onclick="scrollCats(-150)">›</button>
-                <button class="circle-arrow light" onclick="scrollCats(150)">‹</button>
+    <!-- =========================================================
+         صفحة 3: قسم ساعات أبل المستقل
+         ========================================================= -->
+    <section id="page-watch" class="page-view">
+        <div class="page-hero-banner apple">
+            <div class="hero-text">
+                <h1>قسم <span>ساعات أبل الذكية</span></h1>
+                <p>Apple Watch Ultra 3 و Series 12 و Series 11 و SE 3 بأسعار منافسة وتأكيد فوري عبر واتساب.</p>
             </div>
+            <button class="back-home-btn" onclick="openPage('home')">← الرجوع للرئيسية</button>
         </div>
-
-        <div class="categories-circles" id="catsContainer">
-            <div class="cat-circle-item active" data-cat="all" onclick="selectCategory('all')">
-                <div class="cat-circle-img">🏪</div>
-                <span>جميع الأصناف</span>
-            </div>
-            <div class="cat-circle-item" data-cat="iphone" onclick="selectCategory('iphone')">
-                <div class="cat-circle-img">📱</div>
-                <span>قسم الآيفون</span>
-            </div>
-            <div class="cat-circle-item" data-cat="ipad" onclick="selectCategory('ipad')">
-                <div class="cat-circle-img">📟</div>
-                <span>قسم الآيباد</span>
-            </div>
-            <div class="cat-circle-item" data-cat="watch" onclick="selectCategory('watch')">
-                <div class="cat-circle-img">⌚</div>
-                <span>ساعات أبل</span>
-            </div>
-            <div class="cat-circle-item" data-cat="samsung" onclick="selectCategory('samsung')">
-                <div class="cat-circle-img">📲</div>
-                <span>قسم السامسونج</span>
-            </div>
-            <div class="cat-circle-item" data-cat="honor_huawei" onclick="selectCategory('honor_huawei')">
-                <div class="cat-circle-img">📸</div>
-                <span>هونر وهواوي</span>
-            </div>
-            <div class="cat-circle-item" data-cat="repair" onclick="selectCategory('repair')">
-                <div class="cat-circle-img">🛠️</div>
-                <span>الصيانة والبرمجة</span>
-            </div>
-            <div class="cat-circle-item" data-cat="accessories" onclick="selectCategory('accessories')">
-                <div class="cat-circle-img">🎧</div>
-                <span>الإكسسوارات</span>
-            </div>
-        </div>
+        <div class="products-grid" id="grid-watch"></div>
     </section>
 
-    <!-- قسم عرض المنتجات -->
-    <section class="products-section">
-        <div class="section-header">
-            <h2 class="section-title" id="currentSectionTitle">جميع الأصناف والخدمات</h2>
-            <div class="nav-controls">
-                <a class="view-all-link" onclick="selectCategory('all')">عرض الكل</a>
+    <!-- =========================================================
+         صفحة 4: قسم الآيباد المستقل
+         ========================================================= -->
+    <section id="page-ipad" class="page-view">
+        <div class="page-hero-banner apple">
+            <div class="hero-text">
+                <h1>قسم <span>أجهزة الآيباد</span></h1>
+                <p>أحدث أجهزة iPad Pro بمعالج M5 و iPad Air بمعالج M4 و iPad Mini والجيل القياسي للدراسة والألعاب.</p>
             </div>
+            <button class="back-home-btn" onclick="openPage('home')">← الرجوع للرئيسية</button>
         </div>
+        <div class="products-grid" id="grid-ipad"></div>
+    </section>
 
-        <!-- تبويبات سريعة للموديلات -->
-        <div class="sub-tabs">
-            <button class="sub-tab-btn active" onclick="selectCategory('all', this)">الكل</button>
-            <button class="sub-tab-btn" onclick="selectCategory('iphone', this)">الآيفون (11 - 18 Pro Max)</button>
-            <button class="sub-tab-btn" onclick="selectCategory('ipad', this)">الآيبادات</button>
-            <button class="sub-tab-btn" onclick="selectCategory('watch', this)">ساعات أبل</button>
-            <button class="sub-tab-btn" onclick="selectCategory('samsung', this)">السامسونج</button>
-            <button class="sub-tab-btn" onclick="selectCategory('honor_huawei', this)">هونر وهواوي</button>
-            <button class="sub-tab-btn" onclick="selectCategory('repair', this)">🛠️ الصيانة والبرمجة</button>
-            <button class="sub-tab-btn" onclick="selectCategory('accessories', this)">الإكسسوارات</button>
+    <!-- =========================================================
+         صفحة 5: قسم السامسونج المستقل
+         ========================================================= -->
+    <section id="page-samsung" class="page-view">
+        <div class="page-hero-banner samsung">
+            <div class="hero-text">
+                <h1>قسم <span>هواتف سامسونج</span></h1>
+                <p>أحدث إصدارات Galaxy S26 Ultra، الهواتف القابلة للطي Z TriFold و Z Fold 8، وسلسلة A الاقتصادية.</p>
+            </div>
+            <button class="back-home-btn" onclick="openPage('home')">← الرجوع للرئيسية</button>
         </div>
+        <div class="products-grid" id="grid-samsung"></div>
+    </section>
 
-        <div class="products-grid" id="productsGrid"></div>
+    <!-- =========================================================
+         صفحة 6: قسم الهونر والهواوي المستقل
+         ========================================================= -->
+    <section id="page-honor_huawei" class="page-view">
+        <div class="page-hero-banner honor">
+            <div class="hero-text">
+                <h1>قسم <span>هونر وهواوي</span></h1>
+                <p>أقوى هواتف التصوير والبطاريات العملاقة: HONOR Magic V6 و Magic 8 Pro و HUAWEI Mate XT و Pura 90s.</p>
+            </div>
+            <button class="back-home-btn" onclick="openPage('home')">← الرجوع للرئيسية</button>
+        </div>
+        <div class="products-grid" id="grid-honor_huawei"></div>
+    </section>
+
+    <!-- =========================================================
+         صفحة 7: قسم الصيانة والبرمجة المستقل
+         ========================================================= -->
+    <section id="page-repair" class="page-view">
+        <div class="page-hero-banner repair">
+            <div class="hero-text">
+                <h1>قسم <span>الصيانة والبرمجة</span></h1>
+                <p>فك شفرات الشبكات، تخطي FRP، فك iCloud الرسمي، صيانة البورد والمايكروسولديرنج وتغيير الشاشات والبطاريات بإشراف م. شمسان شعبان.</p>
+                <div class="hero-cta-group">
+                    <button class="hero-btn gold" onclick="openSellModal()">احجز موعد صيانة الآن</button>
+                </div>
+            </div>
+            <button class="back-home-btn" onclick="openPage('home')">← الرجوع للرئيسية</button>
+        </div>
+        <div class="products-grid" id="grid-repair"></div>
+    </section>
+
+    <!-- =========================================================
+         صفحة 8: قسم الإكسسوارات المستقل
+         ========================================================= -->
+    <section id="page-accessories" class="page-view">
+        <div class="page-hero-banner">
+            <div class="hero-text">
+                <h1>قسم <span>الإكسسوارات الأصلية</span></h1>
+                <p>شواحن سريعة أصلية، سماعات AirPods، وباكجات حماية متكاملة لجميع الأجهزة.</p>
+            </div>
+            <button class="back-home-btn" onclick="openPage('home')">← الرجوع للرئيسية</button>
+        </div>
+        <div class="products-grid" id="grid-accessories"></div>
+    </section>
+
+    <!-- =========================================================
+         صفحة نتائج البحث
+         ========================================================= -->
+    <section id="page-search" class="page-view">
+        <div class="section-head-bar">
+            <h2 class="section-title" id="searchTitle">نتائج البحث</h2>
+            <button class="back-home-btn" onclick="openPage('home')">← إلغاء البحث</button>
+        </div>
+        <div class="products-grid" id="grid-search"></div>
     </section>
 
     <!-- تذييل الصفحة -->
     <footer>
         <div class="tr-animated-badge" style="display:inline-block; margin-bottom:10px;">TR</div>
-        <h3 style="font-weight:900; margin-bottom:16px;">متجر TR للجوالات والصيانة والبرمجة</h3>
+        <h3 style="font-weight:900; margin-bottom:6px;">متجر TR للجوالات والصيانة والبرمجة</h3>
+        <p style="font-size:0.85rem; color:#bbb;">المملكة العربية السعودية - الرياض</p>
 
         <div class="footer-info-cards">
-            <div class="f-card">
-                <small>📍 العنوان</small>
-                <strong>المملكة العربية السعودية - الرياض</strong>
-            </div>
             <div class="f-card">
                 <small>📞 واتساب الطلبات والصيانة</small>
                 <strong dir="ltr">0532548554</strong>
@@ -1031,28 +1236,25 @@
             </div>
         </div>
 
-        <div style="font-weight:800; margin-top:10px;">تواصل معنا مباشرة عبر واتساب</div>
-        <div class="contact-icons-row">
-            <a href="javascript:void(0)" onclick="openDirectWhatsApp()" class="social-square" style="background:var(--whatsapp);" title="واتساب مباشر">💬</a>
-            <a href="javascript:void(0)" onclick="openSellModal()" class="social-square" title="بيع جهازك أو طلب صيانة">🛠️</a>
-            <a href="javascript:void(0)" onclick="toggleCart()" class="social-square" title="سلة المشتريات">🛍️</a>
-        </div>
-
-        <div style="font-size:0.85rem; color:#555; margin-top:15px;">
-            جميع الحقوق محفوظة | 2026 متجر <strong>TR</strong> للاتصالات والصيانة - الرياض
-        </div>
-
-        <!-- شعارات وسائل الدفع المعتمدة في السعودية -->
         <div class="payment-badges">
             <span class="pay-pill" style="color:#00a859;">مدى mada</span>
             <span class="pay-pill" style="color:#1a1f71;">VISA</span>
             <span class="pay-pill" style="color:#eb001b;">Mastercard</span>
             <span class="pay-pill">Apple Pay</span>
             <span class="pay-pill" style="color:#4f008c;">stc pay</span>
-            <span class="pay-pill" style="background:#3bffa8; color:#000;">tabby</span>
-            <span class="pay-pill" style="background:#f4c4a8; color:#000;">tamara</span>
+            <span class="pay-pill" style="background:#3bffa8;">tabby</span>
+            <span class="pay-pill" style="background:#f4c4a8;">tamara</span>
         </div>
     </footer>
+
+    <!-- شريط التنقل السفلي للجوالات -->
+    <div class="mobile-bottom-nav">
+        <button class="m-nav-item active" data-page="home" onclick="openPage('home')"><span class="ico">🏠</span><span>الرئيسية</span></button>
+        <button class="m-nav-item" data-page="iphone" onclick="openPage('iphone')"><span class="ico">📱</span><span>الآيفون</span></button>
+        <button class="m-nav-item" data-page="samsung" onclick="openPage('samsung')"><span class="ico">📲</span><span>سامسونج</span></button>
+        <button class="m-nav-item" data-page="repair" onclick="openPage('repair')"><span class="ico">🛠️</span><span>الصيانة</span></button>
+        <button class="m-nav-item" onclick="toggleCart()"><span class="ico">🛍️</span><span>السلة</span></button>
+    </div>
 
     <!-- زر واتساب العائم -->
     <button class="floating-wa" onclick="openDirectWhatsApp()" title="تواصل واتساب 0532548554">💬</button>
@@ -1073,17 +1275,15 @@
                 <span>الإجمالي:</span>
                 <span id="cartTotal" style="color:var(--primary);">0 ر.س</span>
             </div>
-            <button class="whatsapp-btn" onclick="checkoutWhatsApp()">
-                <span>إتمام الطلب عبر واتساب (0532548554)</span>
-            </button>
+            <button class="whatsapp-btn" onclick="checkoutWhatsApp()">إتمام الطلب عبر واتساب (0532548554)</button>
         </div>
     </aside>
 
-    <!-- نافذة بيع جهازك أو طلب صيانة خاصة -->
+    <!-- نافذة بيع جهازك أو طلب صيانة -->
     <div class="modal" id="sellModal">
         <div class="modal-box">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                <h3 style="color:var(--primary);">طلب صيانة / بيع جهازك لمتجر TR</h3>
+                <h3 style="color:var(--primary);">طلب صيانة / بيع جهازك</h3>
                 <button style="background:none; border:none; font-size:1.4rem; cursor:pointer;" onclick="closeSellModal()">×</button>
             </div>
             <form onsubmit="submitSellWhatsApp(event)">
@@ -1093,16 +1293,12 @@
                     <option>بيع جهازي لمتجر TR</option>
                     <option>استبدال جهاز</option>
                 </select>
-
                 <label style="font-size:0.85rem; font-weight:700;">نوع الجهاز والموديل</label>
-                <input type="text" id="sellModel" placeholder="مثال: iPhone 16 Pro Max أو Samsung S26 Ultra" required>
-                
+                <input type="text" id="sellModel" placeholder="مثال: iPhone 16 Pro Max" required>
                 <label style="font-size:0.85rem; font-weight:700;">تفاصيل العطل أو حالة الجهاز</label>
-                <input type="text" id="sellCond" placeholder="مثال: تغيير شاشة / فك شفرة / مستعمل نظيف" required>
-
-                <label style="font-size:0.85rem; font-weight:700;">السعر المقترح أو الميزانية (اختياري - ر.س)</label>
-                <input type="number" id="sellPrice" placeholder="أدخل المبلغ بالريال السعودي إن وجد">
-
+                <input type="text" id="sellCond" placeholder="مثال: تغيير شاشة / فك شفرة / نظيف" required>
+                <label style="font-size:0.85rem; font-weight:700;">المبلغ المقترح (اختياري - ر.س)</label>
+                <input type="number" id="sellPrice" placeholder="أدخل المبلغ بالريال السعودي">
                 <button type="submit" class="whatsapp-btn">إرسال الطلب على واتساب</button>
             </form>
         </div>
@@ -1111,216 +1307,184 @@
     <div class="toast" id="toast">تمت الإضافة إلى السلة ✓</div>
 
     <script>
-        // رقم الواتساب بصيغة دولية للسعودية (0532548554 -> 966532548554)
         const WHATSAPP_NUMBER = "966532548554";
 
+        // إخفاء شاشة هبوط الشعار بعد انتهاء الحركة الفخمة
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('splash-screen').classList.add('hide');
+            }, 2200);
+        });
+
         const products = [
-            // =========================================================
-            // 1. قسم الآيفون (من iPhone 18 Pro Max إلى iPhone 11)
-            // =========================================================
-            { id: 101, cat: 'iphone', badge: 'الأحدث 2026', name: 'ايفون 18 برو ماكس (256GB)', desc: 'شاشة 6.9 إنش • معالج A20 Pro • كاميرا 48MP بفتحة عدسة متغيرة', price: 6099, oldPrice: 6839, rating: '5.0', icon: '📱' },
-            { id: 102, cat: 'iphone', badge: 'سعة 512GB', name: 'ايفون 18 برو ماكس (512GB)', desc: 'معالج A20 Pro • تبريد غرفة بخار مطورة • ضمان سنتين', price: 7099, oldPrice: 7599, rating: '5.0', icon: '📱' },
-            { id: 103, cat: 'iphone', badge: 'جديدنا', name: 'ايفون 18 برو (256GB)', desc: 'شاشة 6.3 إنش • معالج A20 Pro • هيكل ألمنيوم مصقول', price: 5699, oldPrice: 5999, rating: '4.9', icon: '📱' },
-            { id: 104, cat: 'iphone', badge: 'شحن سريع', name: 'ايفون 18 العادي (256GB)', desc: 'أداء فائق وشاشة ProMotion ساطعة', price: 3999, oldPrice: 4299, rating: '4.8', icon: '📱' },
+            // 1. الآيفون
+            { id: 101, cat: 'iphone', featured: true, badge: 'الأحدث 2026', name: 'ايفون 18 برو ماكس (256GB)', desc: 'شاشة 6.9 إنش • معالج A20 Pro • كاميرا 48MP بفتحة عدسة متغيرة', price: 6099, oldPrice: 6839, rating: '5.0', icon: '📱', img: 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=500&q=80' },
+            { id: 102, cat: 'iphone', badge: 'سعة 512GB', name: 'ايفون 18 برو ماكس (512GB)', desc: 'معالج A20 Pro • تبريد غرفة بخار مطورة • ضمان سنتين', price: 7099, oldPrice: 7599, rating: '5.0', icon: '📱', img: 'https://images.unsplash.com/photo-1696446701796-da61225697cc?auto=format&fit=crop&w=500&q=80' },
+            { id: 103, cat: 'iphone', badge: 'جديدنا', name: 'ايفون 18 برو (256GB)', desc: 'شاشة 6.3 إنش • معالج A20 Pro • هيكل ألمنيوم مصقول', price: 5699, oldPrice: 5999, rating: '4.9', icon: '📱', img: 'https://images.unsplash.com/photo-1695048133021-be2def43f3b2?auto=format&fit=crop&w=500&q=80' },
+            { id: 104, cat: 'iphone', badge: 'شحن سريع', name: 'ايفون 18 العادي (256GB)', desc: 'أداء فائق وشاشة ProMotion ساطعة', price: 3999, oldPrice: 4299, rating: '4.8', icon: '📱', img: 'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=500&q=80' },
+            { id: 105, cat: 'iphone', badge: 'عرض خاص', name: 'ايفون 17 برو ماكس (256GB)', desc: 'معالج A19 Pro • تقريب بصري 8x • درع سيراميك', price: 5199, oldPrice: 5799, rating: '4.9', icon: '📱', img: 'https://images.unsplash.com/photo-1726828537956-61ae115d7d7a?auto=format&fit=crop&w=500&q=80' },
+            { id: 106, cat: 'iphone', badge: 'الأكثر طلباً', name: 'ايفون 17 برو (256GB)', desc: 'أداء احترافي وتبريد غرفة البخار الملحومة', price: 4699, oldPrice: 4999, rating: '4.9', icon: '📱', img: 'https://images.unsplash.com/photo-1727093493864-0bcbd16c7e6d?auto=format&fit=crop&w=500&q=80' },
+            { id: 107, cat: 'iphone', badge: 'نحيف جداً', name: 'ايفون Air النحيف (256GB)', desc: 'أنحف تصميم من أبل وأخف وزن', price: 3599, oldPrice: 3899, rating: '4.8', icon: '📱', img: 'https://images.unsplash.com/photo-1663499482523-1c0c1bae4ce1?auto=format&fit=crop&w=500&q=80' },
+            { id: 108, cat: 'iphone', badge: 'شحن سريع', name: 'ايفون 17 العادي (256GB)', desc: 'شريحة A19 • شاشة 120Hz • كاميرا 48MP', price: 3799, oldPrice: 4099, rating: '4.8', icon: '📱', img: 'https://images.unsplash.com/photo-1664478546384-d57ffe74a78c?auto=format&fit=crop&w=500&q=80' },
+            { id: 109, cat: 'iphone', badge: 'جديد / نظيف', name: 'ايفون 16 برو ماكس (256GB)', desc: 'إطار تيتانيوم • زر التحكم بالكاميرا', price: 4322, oldPrice: 4899, rating: '4.9', icon: '📱', img: 'https://images.unsplash.com/photo-1726587912121-ea21fcc57ff8?auto=format&fit=crop&w=500&q=80' },
+            { id: 110, cat: 'iphone', badge: 'مستعمل مضمون', name: 'ايفون 16 برو (128GB / 256GB)', desc: 'نظافة عالية • دعم Apple Intelligence', price: 2950, oldPrice: 3400, rating: '4.8', icon: '📱', img: 'https://images.unsplash.com/photo-1695048132832-b41495f12eb4?auto=format&fit=crop&w=500&q=80' },
+            { id: 111, cat: 'iphone', badge: 'سعر مميز', name: 'ايفون 16 / 16 بلس / 16e', desc: 'أداء سريع وألوان عصرية • سعات متعددة', price: 2150, oldPrice: 2500, rating: '4.7', icon: '📱', img: 'https://images.unsplash.com/photo-1696446702183-cbd13d78e1e7?auto=format&fit=crop&w=500&q=80' },
+            { id: 112, cat: 'iphone', badge: 'مستعمل مضمون', name: 'ايفون 15 برو ماكس (256GB)', desc: 'هيكل تيتانيوم • شريحة A17 Pro', price: 2850, oldPrice: 3350, rating: '4.8', icon: '📱', img: 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=500&q=80' },
+            { id: 113, cat: 'iphone', badge: 'مستعمل مضمون', name: 'ايفون 15 برو (128GB / 256GB)', desc: 'خفيف الوزن • منفذ USB-C سريع', price: 2450, oldPrice: 2800, rating: '4.8', icon: '📱', img: 'https://images.unsplash.com/photo-1696446701796-da61225697cc?auto=format&fit=crop&w=500&q=80' },
+            { id: 114, cat: 'iphone', badge: 'سعر منافس', name: 'ايفون 15 / 15 بلس (128GB)', desc: 'الجزيرة التفاعلية • كاميرا 48MP', price: 1999, oldPrice: 2300, rating: '4.7', icon: '📱', img: 'https://images.unsplash.com/photo-1695048132750-7b6f6a3c74a2?auto=format&fit=crop&w=500&q=80' },
+            { id: 115, cat: 'iphone', badge: 'مستعمل مضمون', name: 'ايفون 14 برو ماكس (256GB)', desc: 'شاشة 120Hz • كاميرا 48MP • نظافة 99%', price: 2250, oldPrice: 2600, rating: '4.8', icon: '📱', img: 'https://images.unsplash.com/photo-1663499482523-1c0c1bae4ce1?auto=format&fit=crop&w=500&q=80' },
+            { id: 116, cat: 'iphone', badge: 'اقتصادي برو', name: 'ايفون 14 برو (128GB)', desc: 'الجزيرة التفاعلية • شاشة دائمة التشغيل', price: 1850, oldPrice: 2150, rating: '4.7', icon: '📱', img: 'https://images.unsplash.com/photo-1664478546384-d57ffe74a78c?auto=format&fit=crop&w=500&q=80' },
+            { id: 117, cat: 'iphone', badge: 'عملي', name: 'ايفون 14 / 14 بلس (128GB)', desc: 'بطارية قوية وأداء ممتاز يومي', price: 1699, oldPrice: 1950, rating: '4.7', icon: '📱', img: 'https://images.unsplash.com/photo-1678685888221-cda773a3dcdb?auto=format&fit=crop&w=500&q=80' },
+            { id: 118, cat: 'iphone', badge: 'الأكثر مبيعاً', name: 'ايفون 13 برو ماكس (128GB / 256GB)', desc: 'بطارية جبارة • شاشة 120Hz', price: 1750, oldPrice: 2050, rating: '4.8', icon: '📱', img: 'https://images.unsplash.com/photo-1632661674596-df8be070a5c5?auto=format&fit=crop&w=500&q=80' },
+            { id: 119, cat: 'iphone', badge: 'سعر مميز', name: 'ايفون 13 برو / 13 العادي', desc: 'أداء موثوق وكاميرا سينمائية', price: 1350, oldPrice: 1650, rating: '4.7', icon: '📱', img: 'https://images.unsplash.com/photo-1632633173522-47456de71b76?auto=format&fit=crop&w=500&q=80' },
+            { id: 120, cat: 'iphone', badge: 'اقتصادي', name: 'ايفون 12 برو ماكس / 12 برو / 12', desc: 'شاشة OLED • يدعم 5G • نظيف ومفحوص', price: 1150, oldPrice: 1450, rating: '4.6', icon: '📱', img: 'https://images.unsplash.com/photo-1605236453806-6ff36851218e?auto=format&fit=crop&w=500&q=80' },
+            { id: 121, cat: 'iphone', badge: 'توفير', name: 'ايفون 11 برو ماكس / 11 برو / 11', desc: 'أرخص فئة آيفون نظيفة ومضمونة', price: 850, oldPrice: 1100, rating: '4.6', icon: '📱', img: 'https://images.unsplash.com/photo-1574755393849-623942496936?auto=format&fit=crop&w=500&q=80' },
 
-            { id: 105, cat: 'iphone', badge: 'عرض خاص', name: 'ايفون 17 برو ماكس (256GB)', desc: 'معالج A19 Pro • تقريب بصري 8x • درع سيراميك أمامي وخلفي', price: 5199, oldPrice: 5799, rating: '4.9', icon: '📱' },
-            { id: 106, cat: 'iphone', badge: 'الأكثر طلباً', name: 'ايفون 17 برو (256GB)', desc: 'أداء احترافي وتبريد غرفة البخار الملحومة', price: 4699, oldPrice: 4999, rating: '4.9', icon: '📱' },
-            { id: 107, cat: 'iphone', badge: 'نحيف جداً', name: 'ايفون Air النحيف (256GB)', desc: 'أنحف تصميم من أبل وأخف وزن', price: 3599, oldPrice: 3899, rating: '4.8', icon: '📱' },
-            { id: 108, cat: 'iphone', badge: 'شحن سريع', name: 'ايفون 17 العادي (256GB)', desc: 'شريحة A19 • شاشة 120Hz • كاميرا 48MP', price: 3799, oldPrice: 4099, rating: '4.8', icon: '📱' },
+            // 2. الآيبادات
+            { id: 201, cat: 'ipad', featured: true, badge: 'الأقوى M5', name: 'ايباد برو 13 إنش معالج M5 (256GB)', desc: 'شاشة Ultra Retina XDR • مناسب للتصميم والمونتاج', price: 5899, oldPrice: 6399, rating: '5.0', icon: '📟', img: 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=500&q=80' },
+            { id: 202, cat: 'ipad', badge: 'معالج M5', name: 'ايباد برو 11 إنش معالج M5 (256GB)', desc: 'تصميم فائق النحافة • شاشة 120Hz', price: 4599, oldPrice: 5199, rating: '4.9', icon: '📟', img: 'https://images.unsplash.com/photo-1585790050230-5dd28404ccb9?auto=format&fit=crop&w=500&q=80' },
+            { id: 203, cat: 'ipad', badge: 'جديد 2026', name: 'ايباد اير 13 إنش معالج M4 (128GB)', desc: 'شاشة كبيرة ورام 12GB لتعدد المهام', price: 3499, oldPrice: 3799, rating: '4.9', icon: '📟', img: 'https://images.unsplash.com/photo-1561154464-82e9adf32764?auto=format&fit=crop&w=500&q=80' },
+            { id: 204, cat: 'ipad', badge: 'الأكثر طلباً', name: 'ايباد اير 11 إنش معالج M4 (128GB)', desc: 'شريحة M4 القوية • يدعم Pencil Pro', price: 3199, oldPrice: 3499, rating: '4.9', icon: '📟', img: 'https://images.unsplash.com/photo-1589739900243-4b52cd9b104e?auto=format&fit=crop&w=500&q=80' },
+            { id: 205, cat: 'ipad', badge: 'مفضل اللاعبين', name: 'ايباد ميني الجيل السابع A17 Pro', desc: 'حجم مثالي للألعاب والقراءة (128GB)', price: 2299, oldPrice: 2499, rating: '4.8', icon: '📟', img: 'https://images.unsplash.com/photo-1542751110-97427bbecf20?auto=format&fit=crop&w=500&q=80' },
+            { id: 206, cat: 'ipad', badge: 'للدراسة', name: 'ايباد الجيل الحادي عشر القياسي (128GB)', desc: 'شاشة 11 إنش • مثالي للدراسة والترفيه', price: 1699, oldPrice: 1999, rating: '4.8', icon: '📟', img: 'https://images.unsplash.com/photo-1623126908029-58cb08a2b272?auto=format&fit=crop&w=500&q=80' },
 
-            { id: 109, cat: 'iphone', badge: 'جديد / نظيف', name: 'ايفون 16 برو ماكس (256GB)', desc: 'إطار تيتانيوم • زر التحكم بالكاميرا • ضمان متجر TR', price: 4322, oldPrice: 4899, rating: '4.9', icon: '📱' },
-            { id: 110, cat: 'iphone', badge: 'مستعمل مضمون', name: 'ايفون 16 برو (128GB / 256GB)', desc: 'نظافة عالية • دعم Apple Intelligence', price: 2950, oldPrice: 3400, rating: '4.8', icon: '📱' },
-            { id: 111, cat: 'iphone', badge: 'سعر مميز', name: 'ايفون 16 / 16 بلس / 16e', desc: 'أداء سريع وألوان عصرية • متوفر سعات متعددة', price: 2150, oldPrice: 2500, rating: '4.7', icon: '📱' },
+            // 3. ساعات أبل
+            { id: 301, cat: 'watch', featured: true, badge: 'تيتانيوم 49mm', name: 'ساعة ابل الترا 3 (Ultra 3)', desc: 'بطارية تدوم 42 ساعة • مقاومة ماء 100م', price: 2999, oldPrice: 3499, rating: '5.0', icon: '⌚', img: 'https://images.unsplash.com/photo-1679421258246-7183c8256a46?auto=format&fit=crop&w=500&q=80' },
+            { id: 302, cat: 'watch', badge: 'جديد 2026', name: 'ساعة ابل الاصدار 12 (Series 12)', desc: 'شريحة S11 • قياس الجاهزية البدنية', price: 1899, oldPrice: 2099, rating: '4.9', icon: '⌚', img: 'https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?auto=format&fit=crop&w=500&q=80' },
+            { id: 303, cat: 'watch', badge: 'عرض خاص', name: 'ساعة ابل الاصدار 11 (Series 11)', desc: 'شاشة كبيرة ساطعة • تتبع النوم والرياضة', price: 1499, oldPrice: 1799, rating: '4.8', icon: '⌚', img: 'https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=500&q=80' },
+            { id: 304, cat: 'watch', badge: 'اقتصادية', name: 'ساعة ابل SE الجيل الثالث (SE 3)', desc: 'مستشعر حرارة المعصم وتقييم النوم', price: 1099, oldPrice: 1299, rating: '4.8', icon: '⌚', img: 'https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=500&q=80' },
 
-            { id: 112, cat: 'iphone', badge: 'مستعمل مضمون', name: 'ايفون 15 برو ماكس (256GB)', desc: 'هيكل تيتانيوم • شريحة A17 Pro • بطارية ممتازة', price: 2850, oldPrice: 3350, rating: '4.8', icon: '📱' },
-            { id: 113, cat: 'iphone', badge: 'مستعمل مضمون', name: 'ايفون 15 برو (128GB / 256GB)', desc: 'خفيف الوزن • منفذ USB-C سريع', price: 2450, oldPrice: 2800, rating: '4.8', icon: '📱' },
-            { id: 114, cat: 'iphone', badge: 'سعر منافس', name: 'ايفون 15 / 15 بلس (128GB)', desc: 'الجزيرة التفاعلية • كاميرا 48MP', price: 1999, oldPrice: 2300, rating: '4.7', icon: '📱' },
+            // 4. السامسونج
+            { id: 401, cat: 'samsung', badge: 'ثلاثي الطي', name: 'سامسونج Galaxy Z TriFold', desc: 'شاشة تابلت عملاقة قابلة للطي ثلاثياً', price: 9499, oldPrice: 10525, rating: '5.0', icon: '📖', img: 'https://images.unsplash.com/photo-1678911820864-e2c567c655d7?auto=format&fit=crop&w=500&q=80' },
+            { id: 402, cat: 'samsung', badge: 'قابل للطي', name: 'سامسونج Galaxy Z Fold 8 / Ultra', desc: 'أقوى هاتف إنتاجية بشاشة داخلية كبيرة', price: 6899, oldPrice: 7399, rating: '4.9', icon: '📖', img: 'https://images.unsplash.com/photo-1662947995689-ec5165848bcd?auto=format&fit=crop&w=500&q=80' },
+            { id: 403, cat: 'samsung', badge: 'أنيق ومدمج', name: 'سامسونج Galaxy Z Flip 8 (256GB)', desc: 'تصميم عصري قابل للطي مع شاشة خارجية', price: 3988, oldPrice: 4399, rating: '4.8', icon: '🪞', img: 'https://images.unsplash.com/photo-1628744448840-55bdb2497bd4?auto=format&fit=crop&w=500&q=80' },
+            { id: 404, cat: 'samsung', featured: true, badge: 'الأكثر طلباً', name: 'سامسونج Galaxy S26 Ultra', desc: 'Snapdragon 8 Elite Gen 5 • قلم S-Pen • 200MP', price: 3799, oldPrice: 4499, rating: '5.0', icon: '📲', img: 'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=500&q=80' },
+            { id: 405, cat: 'samsung', badge: 'شحن سريع', name: 'سامسونج Galaxy S26 Plus (256GB)', desc: 'شاشة Dynamic AMOLED 2X • بطارية كبيرة', price: 3699, oldPrice: 4100, rating: '4.8', icon: '📲', img: 'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=500&q=80' },
+            { id: 406, cat: 'samsung', badge: 'حجم مثالي', name: 'سامسونج Galaxy S26 العادي (256GB)', desc: 'أداء رائد مع ذكاء Galaxy AI', price: 3299, oldPrice: 3699, rating: '4.8', icon: '📲', img: 'https://images.unsplash.com/photo-1610945264803-c22b62d2a7b3?auto=format&fit=crop&w=500&q=80' },
+            { id: 407, cat: 'samsung', badge: 'سعر منافس', name: 'سامسونج Galaxy S26 FE', desc: 'مواصفات الفئة الرائدة بسعر اقتصادي', price: 2499, oldPrice: 2949, rating: '4.7', icon: '📲', img: 'https://images.unsplash.com/photo-1583573636246-18cb2246697f?auto=format&fit=crop&w=500&q=80' },
+            { id: 408, cat: 'samsung', badge: 'فئة متوسطة', name: 'سامسونج Galaxy A57 5G / A56 5G', desc: 'تصميم نحيف • بطارية 5000mAh • شاشة 120Hz', price: 1459, oldPrice: 1699, rating: '4.8', icon: '📲', img: 'https://images.unsplash.com/photo-1565849904461-04a58ad377e0?auto=format&fit=crop&w=500&q=80' },
+            { id: 409, cat: 'samsung', badge: 'اقتصادي', name: 'سامسونج Galaxy A26 / A08 / M17', desc: 'أجهزة عملية واعتمادية عالية', price: 699, oldPrice: 899, rating: '4.6', icon: '📲', img: 'https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=500&q=80' },
 
-            { id: 115, cat: 'iphone', badge: 'مستعمل مضمون', name: 'ايفون 14 برو ماكس (256GB)', desc: 'شاشة 120Hz • كاميرا 48MP • نظافة 99%', price: 2250, oldPrice: 2600, rating: '4.8', icon: '📱' },
-            { id: 116, cat: 'iphone', badge: 'اقتصادي برو', name: 'ايفون 14 برو (128GB)', desc: 'الجزيرة التفاعلية • شاشة دائمة التشغيل', price: 1850, oldPrice: 2150, rating: '4.7', icon: '📱' },
-            { id: 117, cat: 'iphone', badge: 'عملي', name: 'ايفون 14 / 14 بلس (128GB)', desc: 'بطارية قوية وأداء ممتاز للاستخدام اليومي', price: 1699, oldPrice: 1950, rating: '4.7', icon: '📱' },
+            // 5. الهونر والهواوي
+            { id: 501, cat: 'honor_huawei', badge: 'أنحف فولد', name: 'هونر HONOR Magic V6 (512GB)', desc: 'بطارية 6660mAh • شحن 80 واط • قابل للطي', price: 6899, oldPrice: 7499, rating: '4.9', icon: '📖', img: 'https://images.unsplash.com/photo-1678911820864-e2c567c655d7?auto=format&fit=crop&w=500&q=80' },
+            { id: 502, cat: 'honor_huawei', badge: 'وحش الكاميرا', name: 'هونر HONOR Magic 8 Pro (512GB)', desc: 'كاميرا بيريسكوب 200MP • بطارية عملاقة', price: 3699, oldPrice: 4199, rating: '4.9', icon: '✨', img: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=500&q=80' },
+            { id: 503, cat: 'honor_huawei', badge: 'الأكثر مبيعاً', name: 'هونر HONOR 600 Pro (512GB)', desc: 'بطارية 7000mAh • كاميرا 200MP', price: 2799, oldPrice: 2999, rating: '4.9', icon: '📱', img: 'https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=500&q=80' },
+            { id: 504, cat: 'honor_huawei', badge: 'مقاوم للكسر', name: 'هونر HONOR 600 / X9e Pro / Lite', desc: 'شاشات مقاومة للصدمات وبطاريات قوية', price: 1799, oldPrice: 2100, rating: '4.8', icon: '🛡️', img: 'https://images.unsplash.com/photo-1580910051074-3eb694886505?auto=format&fit=crop&w=500&q=80' },
+            { id: 505, cat: 'honor_huawei', badge: 'اقتصادي', name: 'هونر HONOR X7e / X6e / X8d', desc: 'أفضل هواتف الفئة الاقتصادية من هونر', price: 649, oldPrice: 799, rating: '4.6', icon: '📱', img: 'https://images.unsplash.com/photo-1546054454-aa26e2b734c7?auto=format&fit=crop&w=500&q=80' },
+            { id: 506, cat: 'honor_huawei', badge: 'ثلاثي الطي', name: 'هواوي HUAWEI Mate XT ULTIMATE', desc: 'أول هاتف ثلاثي الطي بشاشة 10.2 إنش', price: 8799, oldPrice: 10999, rating: '5.0', icon: '📖', img: 'https://images.unsplash.com/photo-1662947995689-ec5165848bcd?auto=format&fit=crop&w=500&q=80' },
+            { id: 507, cat: 'honor_huawei', badge: 'فخامة الطي', name: 'هواوي HUAWEI Mate X7 / Pura X Max', desc: 'تصميم نحيف ومتين مع شحن فائق السرعة', price: 5499, oldPrice: 6999, rating: '4.9', icon: '📖', img: 'https://images.unsplash.com/photo-1628744448840-55bdb2497bd4?auto=format&fit=crop&w=500&q=80' },
+            { id: 508, cat: 'honor_huawei', badge: 'تصوير احترافي', name: 'هواوي HUAWEI Pura 90s Pro Max', desc: 'تقريب بصري فائق وبطارية 6000mAh', price: 3999, oldPrice: 4799, rating: '4.9', icon: '📸', img: 'https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=500&q=80' },
+            { id: 509, cat: 'honor_huawei', badge: 'عرض خاص', name: 'هواوي HUAWEI Mate 80 Pro (512GB)', desc: 'زجاج كونلون • شحن 100W سلكي', price: 2499, oldPrice: 3699, rating: '4.9', icon: '📱', img: 'https://images.unsplash.com/photo-1573148195900-7845dcb9b127?auto=format&fit=crop&w=500&q=80' },
+            { id: 510, cat: 'honor_huawei', badge: 'شبابي', name: 'هواوي nova 16s Pro / nova 15 Max', desc: 'كاميرات سيلفي احترافية وتصميم أنيق', price: 1499, oldPrice: 1899, rating: '4.7', icon: '📱', img: 'https://images.unsplash.com/photo-1556656793-08538906a9f8?auto=format&fit=crop&w=500&q=80' },
 
-            { id: 118, cat: 'iphone', badge: 'الأكثر مبيعاً', name: 'ايفون 13 برو ماكس (128GB / 256GB)', desc: 'بطارية جبارة • شاشة ProMotion 120Hz', price: 1750, oldPrice: 2050, rating: '4.8', icon: '📱' },
-            { id: 119, cat: 'iphone', badge: 'سعر مميز', name: 'ايفون 13 برو / 13 العادي', desc: 'أداء موثوق وكاميرا سينمائية', price: 1350, oldPrice: 1650, rating: '4.7', icon: '📱' },
+            // 6. الصيانة والبرمجة
+            { id: 601, cat: 'repair', badge: 'خدمة فورية', name: 'فك شفرات الشبكات (Network Unlock)', desc: 'فك تشفير أجهزة الآيفون والسامسونج رسمياً', price: 100, oldPrice: 150, rating: '5.0', icon: '🔓', img: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=500&q=80' },
+            { id: 602, cat: 'repair', badge: 'برمجة', name: 'تخطي حسابات جوجل FRP للأندرويد', desc: 'سامسونج، هونر، هواوي بأحدث السيرفرات', price: 50, oldPrice: 80, rating: '5.0', icon: '💻', img: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=500&q=80' },
+            { id: 603, cat: 'repair', badge: 'رسمي', name: 'فك iCloud الرسمي وتخطي الرمز', desc: 'فحص مجاني لحالة السيريال والـ IMEI', price: 150, oldPrice: 250, rating: '4.9', icon: '🛡️', img: 'https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=500&q=80' },
+            { id: 604, cat: 'repair', badge: 'هاردوير دقيق', name: 'صيانة البورد والمايكروسولديرنج', desc: 'إصلاح دوائر الشحن والشورت وأيسيهات الباور', price: 150, oldPrice: 250, rating: '5.0', icon: '🔬', img: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=500&q=80' },
+            { id: 605, cat: 'repair', badge: 'قطع أصلية', name: 'تغيير شاشات وبطاريات أصلية', desc: 'الحفاظ على True Tone ونسبة البطارية', price: 180, oldPrice: 260, rating: '4.9', icon: '🔋', img: 'https://images.unsplash.com/photo-1597740985671-2a8a3b80502e?auto=format&fit=crop&w=500&q=80' },
+            { id: 606, cat: 'repair', badge: 'سوفتوير', name: 'تفليش الرومات الرسمية والتعريب', desc: 'حل مشاكل التعليق على الشعار وإصلاح النظام', price: 50, oldPrice: 90, rating: '4.9', icon: '⚙️', img: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=500&q=80' },
 
-            { id: 120, cat: 'iphone', badge: 'اقتصادي', name: 'ايفون 12 برو ماكس / 12 برو / 12', desc: 'شاشة OLED • يدعم 5G • نظيف ومفحوص', price: 1150, oldPrice: 1450, rating: '4.6', icon: '📱' },
-            { id: 121, cat: 'iphone', badge: 'توفير', name: 'ايفون 11 برو ماكس / 11 برو / 11', desc: 'أرخص فئة آيفون نظيفة ومضمونة من المتجر', price: 850, oldPrice: 1100, rating: '4.6', icon: '📱' },
-
-            // =========================================================
-            // 2. قسم الآيبادات (Apple iPad)
-            // =========================================================
-            { id: 201, cat: 'ipad', badge: 'الأقوى M5', name: 'ايباد برو 13 إنش معالج M5 (256GB)', desc: 'شاشة Ultra Retina XDR • مناسب للتصميم والمونتاج والألعاب', price: 5899, oldPrice: 6399, rating: '5.0', icon: '📟' },
-            { id: 202, cat: 'ipad', badge: 'معالج M5', name: 'ايباد برو 11 إنش معالج M5 (256GB)', desc: 'تصميم فائق النحافة • شاشة 120Hz • واي فاي / خلوي', price: 4599, oldPrice: 5199, rating: '4.9', icon: '📟' },
-            { id: 203, cat: 'ipad', badge: 'جديد 2026', name: 'ايباد اير 13 إنش معالج M4 (128GB)', desc: 'شاشة كبيرة ورام 12GB لتعدد المهام بسلاسة', price: 3499, oldPrice: 3799, rating: '4.9', icon: '📟' },
-            { id: 204, cat: 'ipad', badge: 'الأكثر طلباً', name: 'ايباد اير 11 إنش معالج M4 (128GB)', desc: 'شريحة M4 القوية • يدعم قلم Apple Pencil Pro', price: 3199, oldPrice: 3499, rating: '4.9', icon: '📟' },
-            { id: 205, cat: 'ipad', badge: 'مفضل اللاعبين', name: 'ايباد ميني الجيل السابع A17 Pro', desc: 'حجم مثالي للألعاب والقراءة والتنقل (128GB)', price: 2299, oldPrice: 2499, rating: '4.8', icon: '📟' },
-            { id: 206, cat: 'ipad', badge: 'للدراسة والأطفال', name: 'ايباد الجيل الحادي عشر القياسي (128GB)', desc: 'شاشة 11 إنش • مثالي للدراسة والتصفح والترفيه', price: 1699, oldPrice: 1999, rating: '4.8', icon: '📟' },
-
-            // =========================================================
-            // 3. قسم ساعات أبل (Apple Watch)
-            // =========================================================
-            { id: 301, cat: 'watch', badge: 'تيتانيوم 49mm', name: 'ساعة ابل الترا 3 (Apple Watch Ultra 3)', desc: 'بطارية تدوم 42 ساعة • مقاومة ماء 100م • اتصال خلوي', price: 2999, oldPrice: 3499, rating: '5.0', icon: '⌚' },
-            { id: 302, cat: 'watch', badge: 'جديد 2026', name: 'ساعة ابل الاصدار 12 (Series 12)', desc: 'شريحة S11 • قياس الجاهزية البدنية والتنبيهات الصحية', price: 1899, oldPrice: 2099, rating: '4.9', icon: '⌚' },
-            { id: 303, cat: 'watch', badge: 'عرض خاص', name: 'ساعة ابل الاصدار 11 (Series 11)', desc: 'شاشة كبيرة ساطعة • تتبع النوم والتمارين الرياضية', price: 1499, oldPrice: 1799, rating: '4.8', icon: '⌚' },
-            { id: 304, cat: 'watch', badge: 'سعر اقتصادي', name: 'ساعة ابل SE الجيل الثالث (Apple Watch SE 3)', desc: 'مستشعر حرارة المعصم وتقييم النوم بسعر منافس', price: 1099, oldPrice: 1299, rating: '4.8', icon: '⌚' },
-
-            // =========================================================
-            // 4. قسم السامسونج (Samsung Galaxy)
-            // =========================================================
-            { id: 401, cat: 'samsung', badge: 'ثلاثي الطي', name: 'سامسونج Galaxy Z TriFold ثلاثي الطي', desc: 'شاشة تابلت عملاقة قابلة للطي ثلاثياً • فخامة مطلقة', price: 9499, oldPrice: 10525, rating: '5.0', icon: '📖' },
-            { id: 402, cat: 'samsung', badge: 'قابل للطي', name: 'سامسونج Galaxy Z Fold 8 / Fold 8 Ultra', desc: 'أقوى هاتف إنتاجية بشاشة داخلية كبيرة ومعالج فائق', price: 6899, oldPrice: 7399, rating: '4.9', icon: '📖' },
-            { id: 403, cat: 'samsung', badge: 'أنيق ومدمج', name: 'سامسونج Galaxy Z Flip 8 (256GB)', desc: 'تصميم عصري قابل للطي مع شاشة خارجية ذكية', price: 3988, oldPrice: 4399, rating: '4.8', icon: '🪞' },
-            { id: 404, cat: 'samsung', badge: 'الأكثر طلباً', name: 'سامسونج Galaxy S26 Ultra (256GB / 512GB)', desc: 'معالج Snapdragon 8 Elite Gen 5 • قلم S-Pen • كاميرا 200MP', price: 3799, oldPrice: 4499, rating: '5.0', icon: '📲' },
-            { id: 405, cat: 'samsung', badge: 'شحن سريع', name: 'سامسونج Galaxy S26 Plus (256GB)', desc: 'شاشة Dynamic AMOLED 2X • بطارية كبيرة وشحن سريع', price: 3699, oldPrice: 4100, rating: '4.8', icon: '📲' },
-            { id: 406, cat: 'samsung', badge: 'حجم مثالي', name: 'سامسونج Galaxy S26 العادي (256GB)', desc: 'أداء رائد وحجم مريح لليد مع ذكاء Galaxy AI', price: 3299, oldPrice: 3699, rating: '4.8', icon: '📲' },
-            { id: 407, cat: 'samsung', badge: 'سعر منافس', name: 'سامسونج Galaxy S26 FE', desc: 'مواصفات الفئة الرائدة بسعر اقتصادي ممتاز', price: 2499, oldPrice: 2949, rating: '4.7', icon: '📲' },
-            { id: 408, cat: 'samsung', badge: 'فئة متوسطة', name: 'سامسونج Galaxy A57 5G / A56 5G', desc: 'تصميم نحيف 6.9 ملم • بطارية 5000mAh • شاشة 120Hz', price: 1459, oldPrice: 1699, rating: '4.8', icon: '📲' },
-            { id: 409, cat: 'samsung', badge: 'اقتصادي', name: 'سامسونج Galaxy A26 / A08 / M17', desc: 'أجهزة عملية واعتمادية عالية بأسعار اقتصادية', price: 699, oldPrice: 899, rating: '4.6', icon: '📲' },
-
-            // =========================================================
-            // 5. قسم الهونر والهواوي (HONOR & HUAWEI)
-            // =========================================================
-            { id: 501, cat: 'honor_huawei', badge: 'أنحف فولد', name: 'هونر HONOR Magic V6 قابل للطي (512GB)', desc: 'بطارية 6660mAh • شحن 80 واط • معالج Snapdragon 8 Elite Gen 5', price: 6899, oldPrice: 7499, rating: '4.9', icon: '📖' },
-            { id: 502, cat: 'honor_huawei', badge: 'وحش الكاميرا', name: 'هونر HONOR Magic 8 Pro (512GB)', desc: 'كاميرا بيريسكوب 200MP • بطارية سيليكون كربون عملاقة', price: 3699, oldPrice: 4199, rating: '4.9', icon: '✨' },
-            { id: 503, cat: 'honor_huawei', badge: 'الأكثر مبيعاً', name: 'هونر HONOR 600 Pro (512GB / 12GB)', desc: 'بطارية 7000mAh • كاميرا 200MP • شحن سريع 80W', price: 2799, oldPrice: 2999, rating: '4.9', icon: '📱' },
-            { id: 504, cat: 'honor_huawei', badge: 'مقاوم للكسر', name: 'هونر HONOR 600 / X9e Pro / 600 Lite', desc: 'شاشات مقاومة للصدمات وبطاريات تدوم ليومين', price: 1799, oldPrice: 2100, rating: '4.8', icon: '🛡️' },
-            { id: 505, cat: 'honor_huawei', badge: 'اقتصادي', name: 'هونر HONOR X7e / X6e / X8d', desc: 'أفضل هواتف الفئة الاقتصادية من هونر', price: 649, oldPrice: 799, rating: '4.6', icon: '📱' },
-
-            { id: 506, cat: 'honor_huawei', badge: 'ثلاثي الطي', name: 'هواوي HUAWEI Mate XT ULTIMATE (1TB)', desc: 'أول هاتف ثلاثي الطي بشاشة 10.2 إنش وكاميرا XMAGE', price: 8799, oldPrice: 10999, rating: '5.0', icon: '📖' },
-            { id: 507, cat: 'honor_huawei', badge: 'فخامة الطي', name: 'هواوي HUAWEI Mate X7 / Pura X Max', desc: 'تصميم نحيف ومتين مع شحن فائق السرعة', price: 5499, oldPrice: 6999, rating: '4.9', icon: '📖' },
-            { id: 508, cat: 'honor_huawei', badge: 'تصوير احترافي', name: 'هواوي HUAWEI Pura 90s Pro Max (512GB)', desc: 'تقريب بصري فائق وبطارية 6000mAh وشحن 100 واط', price: 3999, oldPrice: 4799, rating: '4.9', icon: '📸' },
-            { id: 509, cat: 'honor_huawei', badge: 'عرض خاص', name: 'هواوي HUAWEI Mate 80 Pro (512GB)', desc: 'زجاج كونلون فائق المتانة • شحن 100W سلكي و80W لاسلكي', price: 2499, oldPrice: 3699, rating: '4.9', icon: '📱' },
-            { id: 510, cat: 'honor_huawei', badge: 'شبابي', name: 'هواوي HUAWEI nova 16s Pro / nova 15 Max', desc: 'كاميرات سيلفي احترافية وتصميم أنيق', price: 1499, oldPrice: 1899, rating: '4.7', icon: '📱' },
-
-            // =========================================================
-            // 6. قسم الصيانة والبرمجة (إشراف م. شمسان شعبان)
-            // =========================================================
-            { id: 601, cat: 'repair', badge: 'خدمة فورية', name: 'فك شفرات الشبكات لجميع الجوالات (Network Unlock)', desc: 'فك تشفير أجهزة الآيفون والسامسونج والأجهزة الأمريكية رسمياً', price: 100, oldPrice: 150, rating: '5.0', icon: '🔓' },
-            { id: 602, cat: 'repair', badge: 'برمجة احترافية', name: 'تخطي حسابات جوجل FRP لجميع أجهزة الأندرويد', desc: 'سامسونج، هونر، هواوي، شاومي، وإنفينكس بأحدث السيرفرات', price: 50, oldPrice: 80, rating: '5.0', icon: '💻' },
-            { id: 603, cat: 'repair', badge: 'رسمي ومضمون', name: 'خدمة فك iCloud الرسمي وتخطي رمز الدخول', desc: 'استشارة وفحص مجاني لحالة السيريال والـ IMEI عبر واتساب', price: 150, oldPrice: 250, rating: '4.9', icon: '🛡️' },
-            { id: 604, cat: 'repair', badge: 'هاردوير دقيق', name: 'صيانة البورد والمايكروسولديرنج وإصلاح الأعطال', desc: 'إصلاح دوائر الشحن، الشورت، أيسيهات الباور، واستعادة البيانات', price: 150, oldPrice: 250, rating: '5.0', icon: '🔬' },
-            { id: 605, cat: 'repair', badge: 'قطع أصلية', name: 'تغيير شاشات وبطاريات أصلية (آيفون / سامسونج)', desc: 'تركيب فوري مع الحفاظ على خاصية True Tone ونسبة البطارية', price: 180, oldPrice: 260, rating: '4.9', icon: '🔋' },
-            { id: 606, cat: 'repair', badge: 'سوفتوير', name: 'تحديث الأنظمة وتفليش الرومات الرسمية وتعريب الأجهزة', desc: 'حل مشاكل التعليق على الشعار وإصلاح النظام بدون فقدان البيانات', price: 50, oldPrice: 90, rating: '4.9', icon: '⚙️' },
-
-            // =========================================================
-            // 7. قسم الإكسسوارات
-            // =========================================================
-            { id: 701, cat: 'accessories', badge: 'أصلي 100%', name: 'شاحن ابل جداري سريع 20W / 35W مع كيبل', desc: 'متوافق مع جميع موديلات الآيفون والآيباد', price: 95, oldPrice: 129, rating: '5.0', icon: '🔌' },
-            { id: 702, cat: 'accessories', badge: 'شحن سريع', name: 'سماعة AirPods Pro الجيل الثاني USB-C', desc: 'عزل ضوضاء نشط وصوت محيطي تفاعلي', price: 899, oldPrice: 1049, rating: '4.9', icon: '🎧' },
-            { id: 703, cat: 'accessories', badge: 'أصلي 100%', name: 'شاحن سامسونج فائق السرعة 45W مع كيبل', desc: 'لأجهزة Galaxy S25 / S26 Ultra', price: 129, oldPrice: 169, rating: '4.9', icon: '⚡' },
-            { id: 704, cat: 'accessories', badge: 'الأكثر طلباً', name: 'باكج حماية 4 في 1 (آيفون / سامسونج / هونر)', desc: 'استيكر شاشة لقافة + كفر حماية + حماية عدسات الكاميرا', price: 79, oldPrice: 119, rating: '4.9', icon: '📦' }
+            // 7. الإكسسوارات
+            { id: 701, cat: 'accessories', badge: 'أصلي', name: 'شاحن ابل سريع 20W / 35W مع كيبل', desc: 'متوافق مع الآيفون والآيباد', price: 95, oldPrice: 129, rating: '5.0', icon: '🔌', img: 'https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=500&q=80' },
+            { id: 702, cat: 'accessories', badge: 'شحن سريع', name: 'سماعة AirPods Pro الجيل الثاني', desc: 'عزل ضوضاء نشط وصوت محيطي', price: 899, oldPrice: 1049, rating: '4.9', icon: '🎧', img: 'https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?auto=format&fit=crop&w=500&q=80' },
+            { id: 703, cat: 'accessories', badge: 'أصلي', name: 'شاحن سامسونج فائق السرعة 45W', desc: 'لأجهزة Galaxy S25 / S26 Ultra', price: 129, oldPrice: 169, rating: '4.9', icon: '⚡', img: 'https://images.unsplash.com/photo-1615526675159-e248c3021d3f?auto=format&fit=crop&w=500&q=80' },
+            { id: 704, cat: 'accessories', badge: 'الأكثر طلباً', name: 'باكج حماية 4 في 1', desc: 'استيكر لقافة + كفر + حماية عدسات', price: 79, oldPrice: 119, rating: '4.9', icon: '📦', img: 'https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?auto=format&fit=crop&w=500&q=80' }
         ];
 
         let cart = [];
-        let activeCategory = 'all';
 
-        function renderProducts(list) {
-            const grid = document.getElementById('productsGrid');
-            grid.innerHTML = '';
-            if (list.length === 0) {
-                grid.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:#888; padding:30px;">لا توجد أصناف مطابقة لبحثك</p>';
-                return;
-            }
-            list.forEach(p => {
-                const isRepair = p.cat === 'repair';
-                const pricePrefix = isRepair ? 'تبدأ من ' : '';
-                grid.innerHTML += `
-                    <div class="product-card">
-                        <div class="card-top-bar">
-                            <span class="promo-badge ${isRepair ? 'repair' : ''}">${p.badge}</span>
-                            <button class="wishlist-btn" onclick="this.classList.toggle('liked')">♡</button>
-                        </div>
-                        <div class="product-visual">${p.icon}</div>
-                        <div class="card-actions-group">
-                            <button class="direct-wa-bar" onclick="orderSingleWhatsApp(${p.id})">
-                                <span>💬</span>
-                                <span>${isRepair ? 'احجز الصيانة واتساب' : 'اطلب الآن واتساب'}</span>
-                            </button>
-                            <button class="add-to-cart-bar" onclick="addToCart(${p.id})">
-                                <span>🛍️</span>
-                                <span>أضف إلى السلة</span>
-                            </button>
-                        </div>
-                        <h3 class="product-name">${p.name}</h3>
-                        <p class="product-sub-desc">${p.desc}</p>
-                        <div class="card-bottom-row">
-                            <span class="rating-box">${p.rating} ★</span>
-                            <div class="price-box">
-                                <span class="current-price">${pricePrefix}${p.price.toLocaleString()} ر.س</span>
-                                <span class="old-price">${p.oldPrice.toLocaleString()} ر.س</span>
-                            </div>
+        // دالة بناء البطاقة الواحدة
+        function buildCardHTML(p) {
+            const isRepair = p.cat === 'repair';
+            const pricePrefix = isRepair ? 'تبدأ من ' : '';
+            return `
+                <div class="product-card">
+                    <div class="card-top-bar">
+                        <span class="promo-badge ${isRepair ? 'repair' : ''}">${p.badge}</span>
+                        <button class="wishlist-btn" onclick="this.classList.toggle('liked')">♡</button>
+                    </div>
+                    <div class="product-visual">
+                        <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span class="fallback-icon">${p.icon}</span>
+                    </div>
+                    <h3 class="product-name">${p.name}</h3>
+                    <p class="product-sub-desc">${p.desc}</p>
+                    <div class="card-bottom-row">
+                        <span class="rating-box">${p.rating} ★</span>
+                        <div class="price-box">
+                            <span class="current-price">${pricePrefix}${p.price.toLocaleString()} ر.س</span>
+                            <span class="old-price">${p.oldPrice.toLocaleString()} ر.س</span>
                         </div>
                     </div>
-                `;
-            });
+                    <div class="card-actions-group">
+                        <button class="direct-wa-bar" onclick="orderSingleWhatsApp(${p.id})">
+                            <span>💬</span><span>${isRepair ? 'احجز واتساب' : 'اطلب واتساب'}</span>
+                        </button>
+                        <button class="add-to-cart-bar" onclick="addToCart(${p.id})">
+                            <span>🛍️</span><span>السلة</span>
+                        </button>
+                    </div>
+                </div>
+            `;
         }
 
-        function selectCategory(cat, tabBtn = null) {
-            activeCategory = cat;
-
-            // تحديث الدوائر
-            document.querySelectorAll('.cat-circle-item').forEach(el => {
-                el.classList.toggle('active', el.dataset.cat === cat);
+        // تعبئة كل صفحة مستقلة بأصنافها فور تحميل المتجر
+        function populateAllPages() {
+            const categories = ['iphone', 'watch', 'ipad', 'samsung', 'honor_huawei', 'repair', 'accessories'];
+            categories.forEach(cat => {
+                const container = document.getElementById(`grid-${cat}`);
+                if (container) {
+                    container.innerHTML = products.filter(p => p.cat === cat).map(buildCardHTML).join('');
+                }
             });
-
-            // تحديث التبويبات الفرعية
-            if (tabBtn) {
-                document.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
-                tabBtn.classList.add('active');
-            }
-
-            const titles = {
-                all: 'جميع الأصناف والخدمات المرتبة',
-                iphone: 'قسم أجهزة الآيفون (من iPhone 11 إلى iPhone 18 Pro Max)',
-                ipad: 'قسم أجهزة أبل آيباد (iPad Pro / Air / Mini)',
-                watch: 'قسم ساعات أبل (Apple Watch Ultra / Series / SE)',
-                samsung: 'قسم هواتف سامسونج الجديدة (S26 / Z Fold / A Series)',
-                honor_huawei: 'قسم هواتف هونر وهواوي (HONOR & HUAWEI)',
-                repair: 'قسم الصيانة والبرمجة الفورية (إشراف م. شمسان شعبان)',
-                accessories: 'قسم الإكسسوارات الأصلية'
-            };
-            document.getElementById('currentSectionTitle').innerText = titles[cat] || 'المنتجات';
-
-            if (cat === 'all') {
-                renderProducts(products);
-            } else {
-                renderProducts(products.filter(p => p.cat === cat));
-            }
+            document.getElementById('grid-featured').innerHTML = products.filter(p => p.featured).map(buildCardHTML).join('');
         }
 
-        function searchProducts() {
+        // التنقل بين الصفحات المستقلة بسلاسة
+        function openPage(pageId) {
+            document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById(`page-${pageId}`);
+            if (target) target.classList.add('active');
+
+            document.querySelectorAll('.nav-page-btn, .m-nav-item').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.page === pageId);
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // البحث الشامل في جميع الصفحات
+        function globalSearch() {
             const q = document.getElementById('searchInput').value.trim().toLowerCase();
-            const filtered = products.filter(p =>
+            if (!q) {
+                openPage('home');
+                return;
+            }
+            const results = products.filter(p =>
                 p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)
             );
-            renderProducts(filtered);
+            document.getElementById('searchTitle').innerText = `نتائج البحث عن: "${q}" (${results.length})`;
+            document.getElementById('grid-search').innerHTML = results.length
+                ? results.map(buildCardHTML).join('')
+                : '<p style="grid-column:1/-1; text-align:center; padding:40px; color:#888;">لا توجد أصناف مطابقة لبحثك</p>';
+            openPage('search');
         }
 
         function toggleSearch() {
             const bar = document.getElementById('searchBar');
             bar.classList.toggle('active');
-            if (bar.classList.contains('active')) {
-                document.getElementById('searchInput').focus();
-            }
+            if (bar.classList.contains('active')) document.getElementById('searchInput').focus();
         }
 
-        function scrollCats(amount) {
-            document.getElementById('catsContainer').scrollBy({ left: amount, behavior: 'smooth' });
-        }
-
-        // طلب صنف واحد مباشرة عبر واتساب
+        // طلب عبر واتساب
         function orderSingleWhatsApp(id) {
             const item = products.find(p => p.id === id);
             const isRepair = item.cat === 'repair';
             let msg = isRepair
                 ? `السلام عليكم متجر *TR* (قسم الصيانة والبرمجة)، أرغب بحجز الخدمة التالية:\n\n`
                 : `السلام عليكم متجر *TR*، أرغب بطلب الصنف التالي:\n\n`;
-
-            msg += `📌 *الصنف / الخدمة:* ${item.name}\n`;
-            msg += `📝 *التفاصيل:* ${item.desc}\n`;
-            msg += `💰 *السعر:* ${isRepair ? 'يبدأ من ' : ''}${item.price.toLocaleString()} ريال سعودي (ر.س)\n`;
-            msg += `---------------------\nيرجى تأكيد التوفر والتفاصيل.`;
-
+            msg += `📌 *الصنف:* ${item.name}\n📝 *التفاصيل:* ${item.desc}\n💰 *السعر:* ${isRepair ? 'يبدأ من ' : ''}${item.price.toLocaleString()} ر.س`;
             window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
         }
 
@@ -1328,7 +1492,10 @@
             const item = products.find(p => p.id === id);
             cart.push(item);
             updateCartUI();
-            showToast(`تمت إضافة "${item.name}" للسلة`);
+            const t = document.getElementById('toast');
+            t.innerText = `تمت إضافة "${item.name}" للسلة ✓`;
+            t.style.display = 'block';
+            setTimeout(() => t.style.display = 'none', 2200);
         }
 
         function removeFromCart(idx) {
@@ -1341,99 +1508,68 @@
             document.getElementById('sideCartCount').innerText = cart.length;
             const box = document.getElementById('cartItems');
             const totalEl = document.getElementById('cartTotal');
-
             if (cart.length === 0) {
                 box.innerHTML = '<p style="text-align:center; color:#888; margin-top:40px;">السلة فارغة حالياً</p>';
                 totalEl.innerText = '0 ر.س';
                 return;
             }
-
             let total = 0;
-            box.innerHTML = '';
-            cart.forEach((item, idx) => {
+            box.innerHTML = cart.map((item, idx) => {
                 total += item.price;
-                box.innerHTML += `
+                return `
                     <div class="cart-item">
-                        <div>
-                            <h4>${item.name}</h4>
-                            <span>${item.price.toLocaleString()} ر.س</span>
+                        <img src="${item.img}" alt="${item.name}">
+                        <div style="flex:1;">
+                            <h4 style="font-size:0.84rem;">${item.name}</h4>
+                            <span style="color:var(--primary); font-weight:800; font-size:0.82rem;">${item.price.toLocaleString()} ر.س</span>
                         </div>
                         <button class="remove-btn" onclick="removeFromCart(${idx})">حذف</button>
                     </div>
                 `;
-            });
+            }).join('');
             totalEl.innerText = `${total.toLocaleString()} ر.س`;
         }
 
-        function toggleCart() {
-            document.getElementById('cartSidebar').classList.toggle('open');
-        }
-
-        function showToast(msg) {
-            const t = document.getElementById('toast');
-            t.innerText = msg;
-            t.style.display = 'block';
-            setTimeout(() => t.style.display = 'none', 2300);
-        }
+        function toggleCart() { document.getElementById('cartSidebar').classList.toggle('open'); }
 
         function checkoutWhatsApp() {
-            if (cart.length === 0) {
-                alert('سلة المشتريات فارغة!');
-                return;
-            }
+            if (cart.length === 0) return alert('سلة المشتريات فارغة!');
             const name = document.getElementById('custName').value.trim();
             const addr = document.getElementById('custAddress').value.trim();
             let total = 0;
-
-            let msg = `السلام عليكم متجر *TR* (الرياض)، أرغب بإتمام الطلب التالي:\n\n`;
+            let msg = `السلام عليكم متجر *TR*، أرغب بإتمام الطلب التالي:\n\n`;
             if (name) msg += `👤 *الاسم:* ${name}\n`;
             if (addr) msg += `📍 *العنوان:* ${addr}\n`;
-            if (name || addr) msg += `---------------------\n`;
-
+            msg += `---------------------\n`;
             cart.forEach((item, i) => {
                 total += item.price;
                 msg += `${i + 1}. ${item.name} — *${item.price.toLocaleString()} ر.س*\n`;
             });
-
-            msg += `---------------------\n`;
-            msg += `💰 *الإجمالي:* ${total.toLocaleString()} ريال سعودي (ر.س)`;
-
+            msg += `---------------------\n💰 *الإجمالي:* ${total.toLocaleString()} ر.س`;
             window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
         }
 
         function openDirectWhatsApp() {
-            const msg = `السلام عليكم متجر *TR*، لدي استفسار بخصوص الأجهزة أو خدمات الصيانة والبرمجة.`;
-            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('السلام عليكم متجر TR، لدي استفسار.')}`, '_blank');
         }
 
-        function openSellModal() {
-            document.getElementById('sellModal').style.display = 'flex';
-        }
-        function closeSellModal() {
-            document.getElementById('sellModal').style.display = 'none';
-        }
+        function openSellModal() { document.getElementById('sellModal').style.display = 'flex'; }
+        function closeSellModal() { document.getElementById('sellModal').style.display = 'none'; }
         function submitSellWhatsApp(e) {
             e.preventDefault();
             const reqType = document.getElementById('reqType').value;
             const model = document.getElementById('sellModel').value;
             const cond = document.getElementById('sellCond').value;
             const price = document.getElementById('sellPrice').value;
-
-            let msg = `السلام عليكم متجر *TR*، لدي طلب جديد:\n\n`;
-            msg += `📌 *نوع الطلب:* ${reqType}\n`;
-            msg += `📱 *الجهاز والموديل:* ${model}\n`;
-            msg += `🛠️ *التفاصيل / الحالة:* ${cond}\n`;
-            if (price) {
-                msg += `💰 *المبلغ المقترح:* ${Number(price).toLocaleString()} ريال سعودي (ر.س)`;
-            }
-
+            let msg = `السلام عليكم متجر *TR*:\n📌 *الطلب:* ${reqType}\n📱 *الجهاز:* ${model}\n🛠️ *التفاصيل:* ${cond}`;
+            if (price) msg += `\n💰 *المبلغ المقترح:* ${Number(price).toLocaleString()} ر.س`;
             window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
             closeSellModal();
             e.target.reset();
         }
 
-        // التشغيل المبدئي
-        renderProducts(products);
+        // تشغيل وبناء جميع الصفحات
+        populateAllPages();
     </script>
 </body>
 </html>
