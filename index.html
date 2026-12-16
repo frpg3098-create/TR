@@ -28,6 +28,9 @@
             background-color: var(--bg-dark);
             color: var(--text-main);
             line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
         }
 
         /* --- الهيدر والشعار الفخم المتحرك --- */
@@ -176,6 +179,7 @@
             grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
             gap: 25px;
             padding: 10px 5% 60px;
+            flex: 1;
         }
 
         .product-card {
@@ -252,6 +256,52 @@
 
         .add-btn:hover {
             background: #1d4ed8;
+        }
+
+        /* --- تذييل الصفحة (Footer) --- */
+        footer {
+            background: #0f1522;
+            border-top: 1px solid rgba(212, 175, 55, 0.25);
+            padding: 30px 5%;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .footer-box {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.06);
+            padding: 12px 24px;
+            border-radius: 12px;
+            min-width: 240px;
+        }
+
+        .footer-box span {
+            display: block;
+            color: var(--gold);
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .footer-box p {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .copyright {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            padding-top: 15px;
         }
 
         /* --- سلة المشتريات الجانبية --- */
@@ -445,7 +495,7 @@
             <div class="luxury-logo">TR</div>
             <div>
                 <div style="font-weight: 900; font-size: 1.1rem;">متجر TR للجوالات</div>
-                <div class="brand-subtitle">بيع • شراء • استبدال • إكسسوارات</div>
+                <div class="brand-subtitle">المملكة العربية السعودية • الرياض</div>
             </div>
         </div>
 
@@ -472,6 +522,27 @@
     <!-- شبكة عرض المنتجات -->
     <main class="products-grid" id="productsGrid"></main>
 
+    <!-- تذييل الصفحة بمعلومات العنوان والإدارة والإشراف -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-box">
+                <span>📍 العنوان والمقر</span>
+                <p>المملكة العربية السعودية - الرياض</p>
+            </div>
+            <div class="footer-box">
+                <span>👔 الإدارة</span>
+                <p>أبو فيصل</p>
+            </div>
+            <div class="footer-box">
+                <span>💻 إعداد وإشراف</span>
+                <p>المهندس / شمسان شعبان</p>
+            </div>
+        </div>
+        <div class="copyright">
+            جميع الحقوق محفوظة © 2026 متجر <strong>TR</strong> للجوالات والإكسسوارات - الرياض
+        </div>
+    </footer>
+
     <!-- سلة المشتريات -->
     <aside class="cart-sidebar" id="cartSidebar">
         <div class="cart-header">
@@ -484,7 +555,7 @@
         <div class="cart-footer">
             <div class="customer-inputs">
                 <input type="text" id="customerName" placeholder="اسم العميل (اختياري)">
-                <input type="text" id="customerCity" placeholder="المدينة / الحي للتوصيل (اختياري)">
+                <input type="text" id="customerCity" placeholder="الحي / العنوان في الرياض أو المدينة">
             </div>
             <div class="total-row">
                 <span>الإجمالي:</span>
@@ -530,7 +601,7 @@
     <script>
         // =========================================================================
         // ضع رقم واتساب الأعمال الخاص بك هنا بالصيغة الدولية بدون + أو أصفار في البداية
-        // مثال لرقم سعودي: "966501234567"
+        // مثال: "966501234567"
         const WHATSAPP_NUMBER = "966500000000"; 
         // =========================================================================
 
@@ -693,9 +764,9 @@
             const customerCity = document.getElementById('customerCity').value.trim();
             let total = 0;
 
-            let message = `السلام عليكم متجر *TR*، أرغب بإتمام الطلب التالي:\n\n`;
+            let message = `السلام عليكم متجر *TR* (الرياض)، أرغب بإتمام الطلب التالي:\n\n`;
             if (customerName) message += `👤 *الاسم:* ${customerName}\n`;
-            if (customerCity) message += `📍 *المدينة/العنوان:* ${customerCity}\n`;
+            if (customerCity) message += `📍 *الحي / المدينة:* ${customerCity}\n`;
             if (customerName || customerCity) message += `-------------------------\n`;
 
             message += `🛒 *تفاصيل الطلب:*\n`;
@@ -709,7 +780,7 @@
             message += `💳 *طريقة الدفع:* تحويل بنكي / عند الاستلام (بالريال السعودي)`;
 
             const encodedMessage = encodeURIComponent(message);
-            const whatsappUrl = `https://wa.me/${WHATSAPP_+966532548554}?text=${encodedMessage}`;
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
             
             window.open(whatsappUrl, '_blank');
         }
@@ -727,13 +798,13 @@
             const condition = document.getElementById('sellCondition').value;
             const price = document.getElementById('sellPrice').value;
 
-            let message = `السلام عليكم متجر *TR*، أرغب ببيع جهازي لكم:\n\n`;
+            let message = `السلام عليكم متجر *TR* (الرياض)، أرغب ببيع جهازي لكم:\n\n`;
             message += `📱 *الموديل:* ${model}\n`;
             message += `✨ *الحالة:* ${condition}\n`;
             message += `💰 *السعر المطلوب:* ${Number(price).toLocaleString()} ريال سعودي (ر.س)`;
 
             const encodedMessage = encodeURIComponent(message);
-            const whatsappUrl = `https://wa.me/${WHATSAPP_+966532548554}?text=${encodedMessage}`;
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
 
             window.open(whatsappUrl, '_blank');
             closeSellModal();
