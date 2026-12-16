@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر TR | لبيع وشراء الجوالات والإكسسوارات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0e17;
+            --card-bg: #131a29;
+            --gold: #d4af37;
+            --gold-light: #f9e29c;
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --accent: #2563eb;
+            --whatsapp: #25D366;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* --- الهيدر والشعار الفخم المتحرك --- */
+        header {
+            background: rgba(19, 26, 41, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 15px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .luxury-logo {
+            font-size: 2.5rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            background: linear-gradient(90deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: shine 3s linear infinite, floatLogo 3s ease-in-out infinite;
+            border: 2px solid var(--gold);
+            padding: 0 14px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        @keyframes floatLogo {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .brand-subtitle {
+            font-size: 0.9rem;
+            color: var(--gold-light);
+            font-weight: 600;
+        }
+
+        /* --- أزرار الهيدر --- */
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn-sell {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-sell:hover {
+            background: var(--gold);
+            color: var(--bg-dark);
+        }
+
+        .cart-btn {
+            background: linear-gradient(45deg, #b38728, #d4af37);
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s;
+        }
+
+        .cart-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .cart-count {
+            background: #0a0e17;
+            color: var(--gold);
+            padding: 2px 8px;
+            border-radius: 50%;
+            font-size: 0.85rem;
+        }
+
+        /* --- شريط الأقسام --- */
+        .categories-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 25px 5%;
+            background: #0f1522;
+        }
+
+        .cat-btn {
+            background: var(--card-bg);
+            color: var(--text-muted);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 10px 22px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .cat-btn.active, .cat-btn:hover {
+            background: var(--gold);
+            color: #000;
+            border-color: var(--gold);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.25);
+        }
+
+        /* --- تنبيه الأسعار --- */
+        .price-note {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            padding: 0 5%;
+        }
+
+        /* --- شبكة المنتجات --- */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 25px;
+            padding: 10px 5% 60px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s, border-color 0.3s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--gold-light);
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .product-icon {
+            font-size: 3.5rem;
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        .product-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .product-specs {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 15px;
+        }
+
+        .price {
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: var(--gold);
+        }
+
+        .add-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .add-btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* --- سلة المشتريات الجانبية --- */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            left: -400px;
+            width: 380px;
+            max-width: 100%;
+            height: 100vh;
+            background: #111827;
+            border-right: 1px solid var(--gold);
+            z-index: 2000;
+            transition: left 0.35s ease;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .cart-sidebar.open {
+            left: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card-bg);
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .cart-item-info h4 {
+            font-size: 0.95rem;
+        }
+
+        .cart-item-info span {
+            color: var(--gold);
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .remove-item {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .cart-footer {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 15px;
+        }
+
+        .customer-inputs {
+            margin-bottom: 12px;
+        }
+
+        .customer-inputs input {
+            width: 100%;
+            padding: 9px 12px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: var(--bg-dark);
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .whatsapp-checkout-btn {
+            width: 100%;
+            background: var(--whatsapp);
+            color: #000;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 1.05rem;
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            transition: opacity 0.2s;
+        }
+
+        .whatsapp-checkout-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* --- نافذة بيع جهازك للمتجر --- */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.75);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border: 1px solid var(--gold);
+            padding: 25px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .modal-content h3 {
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: var(--bg-dark);
+            color: white;
+        }
+
+        /* إشعار الإضافة للسلة */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #10b981;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            display: none;
+            z-index: 4000;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الهيدر -->
+    <header>
+        <div class="logo-container" onclick="filterProducts('all', document.querySelector('.cat-btn'))">
+            <div class="luxury-logo">TR</div>
+            <div>
+                <div style="font-weight: 900; font-size: 1.1rem;">متجر TR للجوالات</div>
+                <div class="brand-subtitle">بيع • شراء • استبدال • إكسسوارات</div>
+            </div>
+        </div>
+
+        <div class="header-actions">
+            <button class="btn-sell" onclick="openSellModal()">+ بيع جهازك لنا</button>
+            <button class="cart-btn" onclick="toggleCart()">
+                🛒 السلة <span class="cart-count" id="cartCount">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- شريط الأقسام -->
+    <nav class="categories-nav">
+        <button class="cat-btn active" onclick="filterProducts('all', this)">الكل</button>
+        <button class="cat-btn" onclick="filterProducts('iphone', this)">قسم الآيفون (Apple)</button>
+        <button class="cat-btn" onclick="filterProducts('samsung', this)">قسم السامسونج (Samsung)</button>
+        <button class="cat-btn" onclick="filterProducts('huawei_honor', this)">هواوي وهونر (Huawei & Honor)</button>
+        <button class="cat-btn" onclick="filterProducts('itel_lt', this)">أجهزة itel و LT</button>
+        <button class="cat-btn" onclick="filterProducts('accessories', this)">الإكسسوارات (آيفون وسامسونج)</button>
+    </nav>
+
+    <p class="price-note">* جميع الأسعار بالريال السعودي (ر.س) وهي أسعار تقريبية متداولة في السوق، ويتم تأكيد الطلب والدفع عبر واتساب.</p>
+
+    <!-- شبكة عرض المنتجات -->
+    <main class="products-grid" id="productsGrid"></main>
+
+    <!-- سلة المشتريات -->
+    <aside class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>🛒 سلة المشتريات</h3>
+            <button class="close-btn" onclick="toggleCart()">×</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p style="text-align:center; color: var(--text-muted); margin-top: 40px;">السلة فارغة حالياً</p>
+        </div>
+        <div class="cart-footer">
+            <div class="customer-inputs">
+                <input type="text" id="customerName" placeholder="اسم العميل (اختياري)">
+                <input type="text" id="customerCity" placeholder="المدينة / الحي للتوصيل (اختياري)">
+            </div>
+            <div class="total-row">
+                <span>الإجمالي:</span>
+                <span id="cartTotal" style="color: var(--gold);">0 ر.س</span>
+            </div>
+            <button class="whatsapp-checkout-btn" onclick="checkoutWhatsApp()">
+                <span>إتمام الطلب عبر واتساب</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- نافذة بيع جهازك للمتجر -->
+    <div class="modal" id="sellModal">
+        <div class="modal-content">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3>اعرض جهازك للبيع في متجر TR</h3>
+                <button class="close-btn" onclick="closeSellModal()">×</button>
+            </div>
+            <form onsubmit="submitSellForm(event)">
+                <div class="form-group">
+                    <label>نوع الجهاز والموديل</label>
+                    <input type="text" id="sellModel" placeholder="مثال: iPhone 15 Pro Max 256GB" required>
+                </div>
+                <div class="form-group">
+                    <label>حالة الجهاز</label>
+                    <select id="sellCondition">
+                        <option>جديد بتغليف المصنع</option>
+                        <option>مستعمل نظيف جداً (أخو الجديد)</option>
+                        <option>مستعمل بحالة جيدة</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>السعر المطلوب بالريال السعودي (ر.س)</label>
+                    <input type="number" id="sellPrice" placeholder="أدخل السعر المطلوب بالريال" required>
+                </div>
+                <button type="submit" class="whatsapp-checkout-btn" style="margin-top:10px;">إرسال العرض عبر واتساب</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">تمت الإضافة إلى السلة بنجاح ✓</div>
+
+    <script>
+        // =========================================================================
+        // ضع رقم واتساب الأعمال الخاص بك هنا بالصيغة الدولية بدون + أو أصفار في البداية
+        // مثال لرقم سعودي: "966501234567"
+        const WHATSAPP_NUMBER = "966500000000"; 
+        // =========================================================================
+
+        // قاعدة بيانات المنتجات بالريال السعودي (ر.س)
+        const products = [
+            // --- قسم الآيفون ---
+            { id: 1, category: 'iphone', name: 'iPhone 17 Pro Max', specs: '256GB • شريحة A19 Pro • تيتانيوم', price: 5699, icon: '📱', tag: 'Apple' },
+            { id: 2, category: 'iphone', name: 'iPhone 17 Pro', specs: '256GB • شاشة 120Hz • كاميرا ثلاثية', price: 5199, icon: '📱', tag: 'Apple' },
+            { id: 3, category: 'iphone', name: 'iPhone 17', specs: '128GB • شريحة A19 • ألوان متعددة', price: 3799, icon: '📱', tag: 'Apple' },
+            { id: 4, category: 'iphone', name: 'iPhone 16 Pro Max', specs: '256GB • زر التحكم بالكاميرا', price: 4899, icon: '📱', tag: 'Apple' },
+            { id: 5, category: 'iphone', name: 'iPhone 16 Pro', specs: '128GB • شاشة 6.3 إنش', price: 4299, icon: '📱', tag: 'Apple' },
+            { id: 6, category: 'iphone', name: 'iPhone 16 / 16 Plus', specs: '128GB • شريحة A18 • ذكاء اصطناعي', price: 3299, icon: '📱', tag: 'Apple' },
+            { id: 7, category: 'iphone', name: 'iPhone 15 Pro Max', specs: '256GB • تيتانيوم طبيعي', price: 4199, icon: '📱', tag: 'Apple' },
+            { id: 8, category: 'iphone', name: 'iPhone 15', specs: '128GB • منفذ USB-C • الجزيرة التفاعلية', price: 2799, icon: '📱', tag: 'Apple' },
+            { id: 9, category: 'iphone', name: 'iPhone 14', specs: '128GB • شاشة Super Retina XDR', price: 2299, icon: '📱', tag: 'Apple' },
+            { id: 10, category: 'iphone', name: 'iPhone 13', specs: '128GB • أداء ممتاز وسعر اقتصادي', price: 1899, icon: '📱', tag: 'Apple' },
+
+            // --- قسم السامسونج ---
+            { id: 11, category: 'samsung', name: 'Galaxy S26 Ultra', specs: '512GB • قلم S-Pen • كاميرا 200MP', price: 5399, icon: '📲', tag: 'Samsung' },
+            { id: 12, category: 'samsung', name: 'Galaxy S26+ / S26', specs: '256GB • شاشة Dynamic AMOLED 2X', price: 3899, icon: '📲', tag: 'Samsung' },
+            { id: 13, category: 'samsung', name: 'Galaxy S25 Ultra', specs: '256GB • معالج Snapdragon 8 Elite', price: 4499, icon: '📲', tag: 'Samsung' },
+            { id: 14, category: 'samsung', name: 'Galaxy S24 Ultra', specs: '256GB • إطار تيتانيوم • Galaxy AI', price: 3699, icon: '📲', tag: 'Samsung' },
+            { id: 15, category: 'samsung', name: 'Galaxy Z Fold 7', specs: '512GB • شاشة قابلة للطي فائقة النحافة', price: 6799, icon: '📖', tag: 'Samsung' },
+            { id: 16, category: 'samsung', name: 'Galaxy Z Flip 7', specs: '256GB • تصميم عصري قابل للطي', price: 3999, icon: '🪞', tag: 'Samsung' },
+            { id: 17, category: 'samsung', name: 'Galaxy A56 5G', specs: '256GB • بطارية 5000mAh • شحن 45W', price: 1499, icon: '📲', tag: 'Samsung' },
+            { id: 18, category: 'samsung', name: 'Galaxy A36 5G', specs: '128GB • شاشة Super AMOLED 120Hz', price: 1149, icon: '📲', tag: 'Samsung' },
+            { id: 19, category: 'samsung', name: 'Galaxy A16', specs: '128GB • فئة اقتصادية عملية', price: 649, icon: '📲', tag: 'Samsung' },
+
+            // --- قسم هواوي وهونر ---
+            { id: 20, category: 'huawei_honor', name: 'Huawei Pura 80 Ultra', specs: '512GB • كاميرا احترافية بعدسة متحركة', price: 4799, icon: '📸', tag: 'Huawei' },
+            { id: 21, category: 'huawei_honor', name: 'Huawei Mate 70 Pro', specs: '512GB • تصميم فخم وأداء فائق', price: 4399, icon: '📱', tag: 'Huawei' },
+            { id: 22, category: 'huawei_honor', name: 'Huawei Nova 13 Pro', specs: '256GB • كاميرا سيلفي مزدوجة • شحن 100W', price: 1899, icon: '📱', tag: 'Huawei' },
+            { id: 23, category: 'huawei_honor', name: 'Honor Magic 7 Pro', specs: '512GB • كاميرا تيليفوتو 200MP • ذكاء اصطناعي', price: 3999, icon: '✨', tag: 'Honor' },
+            { id: 24, category: 'huawei_honor', name: 'Honor Magic V3', specs: '512GB • أنحف هاتف قابل للطي', price: 5499, icon: '📖', tag: 'Honor' },
+            { id: 25, category: 'huawei_honor', name: 'Honor 200 Pro', specs: '512GB • تصوير بورتريه استوديو', price: 2199, icon: '📱', tag: 'Honor' },
+            { id: 26, category: 'huawei_honor', name: 'Honor X9c', specs: '256GB • مقاومة فائقة للكسر وبطارية 6600mAh', price: 1299, icon: '🛡️', tag: 'Honor' },
+
+            // --- قسم itel و LT ---
+            { id: 27, category: 'itel_lt', name: 'itel S24', specs: '256GB • كاميرا 108MP • شاشة 90Hz', price: 499, icon: '📱', tag: 'itel' },
+            { id: 28, category: 'itel_lt', name: 'itel P55 5G', specs: '128GB • يدعم شبكات الجيل الخامس 5G', price: 449, icon: '📱', tag: 'itel' },
+            { id: 29, category: 'itel_lt', name: 'itel A70', specs: '128GB • بطارية 5000mAh • سعر اقتصادي', price: 310, icon: '📱', tag: 'itel' },
+            { id: 30, category: 'itel_lt', name: 'LT Note 30 Pro', specs: '256GB • يدعم شريحتين (CDMA / GSM)', price: 580, icon: '📱', tag: 'LT' },
+            { id: 31, category: 'itel_lt', name: 'LT M40 Plus', specs: '128GB • نظام أندرويد • بطارية كبيرة', price: 420, icon: '📱', tag: 'LT' },
+            { id: 32, category: 'itel_lt', name: 'LT C3500', specs: '64GB • هاتف عملي وموثوق', price: 290, icon: '📱', tag: 'LT' },
+
+            // --- قسم الإكسسوارات (آيفون وسامسونج) ---
+            { id: 33, category: 'accessories', name: 'شاحن Apple الأصلي 20W USB-C', specs: 'شحن سريع لجميع موديلات الآيفون', price: 95, icon: '🔌', tag: 'إكسسوار آيفون' },
+            { id: 34, category: 'accessories', name: 'سماعة AirPods Pro (الجيل الثاني)', specs: 'عزل ضوضاء نشط • منفذ USB-C', price: 899, icon: '🎧', tag: 'إكسسوار آيفون' },
+            { id: 35, category: 'accessories', name: 'كفر MagSafe شفاف أصلي للآيفون', specs: 'حماية من الصدمات ودعم الشحن المغناطيسي', price: 149, icon: '🛡️', tag: 'إكسسوار آيفون' },
+            { id: 36, category: 'accessories', name: 'شاحن Samsung فائق السرعة 45W', specs: 'مع كيبل Type-C لأجهزة S24 / S25 / S26', price: 129, icon: '⚡', tag: 'إكسسوار سامسونج' },
+            { id: 37, category: 'accessories', name: 'سماعة Galaxy Buds 3 Pro', specs: 'صوت محيطي عالي الدقة وعزل ذكي', price: 749, icon: '🎧', tag: 'إكسسوار سامسونج' },
+            { id: 38, category: 'accessories', name: 'ساعة Galaxy Watch 7 (44mm)', specs: 'تتبع الصحة والرياضة • بلوتوث', price: 999, icon: '⌚', tag: 'إكسسوار سامسونج' },
+            { id: 39, category: 'accessories', name: 'باكج حماية متكامل (آيفون / سامسونج)', specs: 'استيكر شاشة ضد الكسر + كفر + حماية عدسات', price: 79, icon: '📦', tag: 'حماية شاملة' }
+        ];
+
+        let cart = [];
+
+        // عرض المنتجات
+        function renderProducts(items) {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+            items.forEach(product => {
+                grid.innerHTML += `
+                    <div class="product-card">
+                        <span class="badge">${product.tag}</span>
+                        <div class="product-icon">${product.icon}</div>
+                        <div>
+                            <h3 class="product-title">${product.name}</h3>
+                            <p class="product-specs">${product.specs}</p>
+                        </div>
+                        <div class="product-footer">
+                            <span class="price">${product.price.toLocaleString()} ر.س</span>
+                            <button class="add-btn" onclick="addToCart(${product.id})">+ أضف للسلة</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // تصفية حسب القسم
+        function filterProducts(category, btnElement) {
+            document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
+            if (btnElement) btnElement.classList.add('active');
+
+            if (category === 'all') {
+                renderProducts(products);
+            } else {
+                const filtered = products.filter(p => p.category === category);
+                renderProducts(filtered);
+            }
+        }
+
+        // إضافة للسلة تلقائياً
+        function addToCart(productId) {
+            const item = products.find(p => p.id === productId);
+            cart.push(item);
+            updateCartUI();
+            showToast(`تم إضافة "${item.name}" إلى السلة`);
+        }
+
+        // حذف من السلة
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        // تحديث واجهة السلة
+        function updateCartUI() {
+            document.getElementById('cartCount').innerText = cart.length;
+            const cartItemsDiv = document.getElementById('cartItems');
+            const totalSpan = document.getElementById('cartTotal');
+
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = '<p style="text-align:center; color: var(--text-muted); margin-top: 40px;">السلة فارغة حالياً</p>';
+                totalSpan.innerText = '0 ر.س';
+                return;
+            }
+
+            let total = 0;
+            cartItemsDiv.innerHTML = '';
+            cart.forEach((item, index) => {
+                total += item.price;
+                cartItemsDiv.innerHTML += `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <span>${item.price.toLocaleString()} ر.س</span>
+                        </div>
+                        <button class="remove-item" onclick="removeFromCart(${index})">حذف</button>
+                    </div>
+                `;
+            });
+
+            totalSpan.innerText = `${total.toLocaleString()} ر.س`;
+        }
+
+        // فتح/إغلاق السلة
+        function toggleCart() {
+            document.getElementById('cartSidebar').classList.toggle('open');
+        }
+
+        // إشعار الإضافة
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 2500);
+        }
+
+        // إتمام الطلب وإرساله إلى واتساب بالريال السعودي
+        function checkoutWhatsApp() {
+            if (cart.length === 0) {
+                alert('سلة المشتريات فارغة!');
+                return;
+            }
+
+            const customerName = document.getElementById('customerName').value.trim();
+            const customerCity = document.getElementById('customerCity').value.trim();
+            let total = 0;
+
+            let message = `السلام عليكم متجر *TR*، أرغب بإتمام الطلب التالي:\n\n`;
+            if (customerName) message += `👤 *الاسم:* ${customerName}\n`;
+            if (customerCity) message += `📍 *المدينة/العنوان:* ${customerCity}\n`;
+            if (customerName || customerCity) message += `-------------------------\n`;
+
+            message += `🛒 *تفاصيل الطلب:*\n`;
+            cart.forEach((item, index) => {
+                total += item.price;
+                message += `${index + 1}. ${item.name} — *${item.price.toLocaleString()} ر.س*\n`;
+            });
+
+            message += `-------------------------\n`;
+            message += `💰 *الإجمالي المستحق:* ${total.toLocaleString()} ريال سعودي (ر.س)\n`;
+            message += `💳 *طريقة الدفع:* تحويل بنكي / عند الاستلام (بالريال السعودي)`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${WHATSAPP_+966532548554}?text=${encodedMessage}`;
+            
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // نافذة بيع الجهاز للمتجر عبر واتساب
+        function openSellModal() {
+            document.getElementById('sellModal').style.display = 'flex';
+        }
+        function closeSellModal() {
+            document.getElementById('sellModal').style.display = 'none';
+        }
+        function submitSellForm(e) {
+            e.preventDefault();
+            const model = document.getElementById('sellModel').value;
+            const condition = document.getElementById('sellCondition').value;
+            const price = document.getElementById('sellPrice').value;
+
+            let message = `السلام عليكم متجر *TR*، أرغب ببيع جهازي لكم:\n\n`;
+            message += `📱 *الموديل:* ${model}\n`;
+            message += `✨ *الحالة:* ${condition}\n`;
+            message += `💰 *السعر المطلوب:* ${Number(price).toLocaleString()} ريال سعودي (ر.س)`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${WHATSAPP_+966532548554}?text=${encodedMessage}`;
+
+            window.open(whatsappUrl, '_blank');
+            closeSellModal();
+            e.target.reset();
+        }
+
+        // تشغيل العرض المبدئي
+        renderProducts(products);
+    </script>
+</body>
+</html>
